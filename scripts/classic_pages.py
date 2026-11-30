@@ -50,9 +50,15 @@ def install(site):
         title = title or copy_value('service-layout', 'faq_heading')
         return '<section class="section wrap"><div class="faq-layout"><div>'+eyebrow(copy_value('service-layout', 'faq_eyebrow'))+'<h2>'+e(title)+'</h2></div><div class="faq">'+''.join('<details><summary>'+e(q)+'</summary><p>'+e(a)+'</p></details>' for q,a in questions)+'</div></div></section>'
 
-    def journey():
-        items=[(row['heading'], row['description']) for row in copy_value('process', 'items')]
-        return section('', copy_text('process', 'clear_steps') + ' ' + copy_text('process', 'a_little_curiosity'),'<div class="process-grid">'+''.join(f'<article><span class="num">0{i+1}</span><h3>{e(a)}</h3><p>{e(b)}</p></article>' for i,(a,b) in enumerate(items))+'</div>','soft')
+    def journey(steps=None):
+        items = steps or copy_value('process', 'items')
+        cards = ''.join(
+            f'<article><span class="num">0{i+1}</span><h3>{e(row["heading"])}</h3>'
+            f'<p>{e(row["description"])}</p></article>'
+            for i, row in enumerate(items)
+        )
+        return section('', copy_text('process', 'clear_steps') + ' ' + copy_text('process', 'a_little_curiosity'),
+                       f'<div class="process-grid">{cards}</div>', 'soft')
 
     def project_card(level=3):
         route='/'+site['ARTICLE']+'/'
@@ -105,15 +111,25 @@ def install(site):
 
     def service_page(key):
         s=services[key]
+        consultation = s.get('consultation')
+        cta_label = consultation['label'] if consultation else copy_value('navigation', 'cta')
         hero = (
             f'<section class="page-hero"><div class="wrap">{breadcrumb(s["name"])}'
             '<div class="service-hero"><div>'
             f'<h1>{e(s["headline"])} <span class="accent">{e(s["accent"])}</span></h1>'
             f'<p>{e(s["intro"])}</p><div class="button-row">'
-            f'{button(copy_value("navigation", "cta"), "/contact/", "btn-primary")}</div></div>'
+            f'{button(cta_label, "/contact/", "btn-primary")}</div></div>'
             f'<figure class="service-visual">{image(key, True)}</figure></div></div></section>'
         )
-        intro='<section class="section wrap"><div class="narrative"><div>'+eyebrow(copy_value('service-layout', 'the_starting_point'))+'<h2>'+copy_text('service-layout', 'seo_intro_heading' if key=='seo' else 'intro_heading')+'</h2></div><div class="prose"><p>'+e(s['overview'])+('</p><h3>' + copy_text('service-layout', 'who_is_this_for') + '</h3><p>')+e(s['fit'])+'</p></div></div></section>'
+        intro_heading = copy_text('service-layout', 'seo_intro_heading' if key == 'seo' else 'intro_heading')
+        practitioner = link(s['practitioner_link'], '/about/') if s.get('practitioner_link') else ''
+        intro = (
+            '<section class="section wrap"><div class="narrative"><div>'
+            f'{eyebrow(copy_value("service-layout", "the_starting_point"))}<h2>{intro_heading}</h2></div>'
+            f'<div class="prose"><p>{e(s["overview"])}</p>'
+            f'<h3>{copy_text("service-layout", "who_is_this_for")}</h3><p>{e(s["fit"])}</p>'
+            f'{practitioner}</div></div></section>'
+        )
         scope=section(copy_value('service-layout', 'what_the_work_covers'),copy_text('service-layout', 'what_s_included'),'<div class="scope-grid">'+''.join('<article><h3>'+e(a)+'</h3><p>'+e(b)+'</p></article>' for a,b in ((row["heading"], row["description"]) for row in s["includes"]))+'</div>','soft')
         receive='<section class="section wrap"><div class="scope-layout"><div>'+eyebrow(copy_value('service-layout', 'clear_expectations'))+('<h2>' + copy_text('service-layout', 'what_you_receive') + '</h2><ul class="check-list">')+''.join('<li>'+e(t)+'</li>' for t in s['receive'])+('</ul></div><div><h3>' + copy_text('service-layout', 'before_we_begin') + '</h3><p>')+e(s['prepare'])+'</p><p class="scope-note">'+e(s['note'])+'</p></div></div></section>'
         related=('<section class="section-sm wrap related-services"><h2>' + copy_text('service-layout', 'explore_another_service') + '</h2><div>')+''.join(link(t['name'],t['route']) for t in services.values() if t['route']!=s['route'])+'</div></section>'
@@ -131,7 +147,17 @@ def install(site):
             proof = section(copy_value('service-layout', 'from_the_portfolio'), copy_text('service-layout', 'how_a_hospital_organised_its'),
                             ('<p class="section-intro">' + copy_text('service-layout', 'the_glisan_akbari_project_shows') + '</p>')
                             +link(copy_value('service-layout', 'see_the_hospital_website_and'),site['HOSPITAL_PROJECT']['route']))
-        return hero+intro+scope+proof+receive+journey()+faq([(row['question'], row['answer']) for row in s['faqs']])+related
+        questions = [(row['question'], row['answer']) for row in s['faqs']]
+        answers = faq(questions, s.get('faq_title'))
+        if consultation:
+            final_cta = (
+                '<section class="section wrap"><div class="case-cta"><div>'
+                f'<h2>{e(consultation["heading"])}</h2><p>{e(consultation["description"])}</p>'
+                f'</div><div class="case-cta-actions">{button(cta_label, "/contact/", "btn-primary")}'
+                '</div></div></section>'
+            )
+            return hero + intro + scope + receive + journey(s.get('process')) + proof + answers + related + final_cta
+        return hero + intro + scope + proof + receive + journey() + answers + related
 
     def about():
         hero='<section class="page-hero"><div class="wrap">'+breadcrumb('About')+'<div class="page-hero-grid"><div>'+eyebrow(copy_value('about', 'talha_alam_digitaltalha'))+('<h1>' + copy_text('about', 'about_talha_alam') + '<br> <span class="accent">' + copy_text('about', 'your_digital_marketer') + '</span></h1><p>' + copy_text('about', 'i_m_talha_a_freelance') + '</p><p>' + copy_text('about', 'paid_advertising_is_my_main') + '</p><div class="button-row">')+button(copy_value('about', 'explore_my_work'),'/projects/','btn-primary')+'</div></div>'+portrait('/about/')+'</div></div></section>'

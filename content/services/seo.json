@@ -10,60 +10,89 @@
     "On-page SEO",
     "Technical checks"
   ],
-  "headline": "SEO services",
-  "accent": "for small businesses.",
-  "intro": "Help customers find your services in Google Search. I work with small businesses in India on keyword research, on-page improvements and technical checks, using Google Search Console when access is available.",
-  "overview": "SEO starts with the questions your customers are trying to answer. I review the website, research relevant searches and connect the right topics to the right pages. The aim is a useful, accessible website with a clear search focus, rather than repeating keywords without helping the visitor.",
+  "headline": "SEO Services",
+  "accent": "in Siliguri",
+  "intro": "I’m Talha Alam, an SEO freelancer serving businesses in Siliguri. I help customers find your services on Google through a clear SEO plan and hands-on improvements to your website.",
+  "overview": "You work directly with me to understand what’s holding your site back and decide what to fix first. You can start with SEO consulting and an action plan, ask me to implement agreed changes, or arrange ongoing support.",
   "fit": "A useful fit for a business with a website, clear services and a willingness to improve its content over time. It can also support a new website build. The starting plan depends on your market, service area, competition and the condition of the existing site.",
   "includes": [
     {
-      "heading": "Website & search review",
-      "description": "Review the current pages, important services and available Search Console data. Identify missing information, overlap and technical issues that need attention."
+      "heading": "SEO audit",
+      "description": "I review your important pages, competitors and any available Search Console data. You get a prioritised action plan showing what to fix first and which improvements to measure."
     },
     {
-      "heading": "Keyword research & page mapping",
-      "description": "Explore how customers describe the service and what they need from a result. Map related searches to useful pages instead of creating many near-identical pages."
+      "heading": "Local SEO",
+      "description": "I check how clearly your site explains where you serve customers and which pages should answer local searches. If your business has an eligible Google Business Profile, I can review its services and contact details and agree which local visibility signals to track."
     },
     {
-      "heading": "On-page optimisation",
-      "description": "Improve titles, descriptions, headings, introductions and service details. Write naturally, make the offer clear and answer relevant customer questions."
+      "heading": "On-page SEO",
+      "description": "I map relevant searches to the right pages, then improve agreed titles, headings, copy and internal links. You get a clearer service page for each customer need."
     },
     {
-      "heading": "Technical SEO checks",
-      "description": "Check indexability, canonical URLs, sitemap coverage, redirects and broken links. Review image loading and obvious mobile or performance issues that affect use."
+      "heading": "Technical SEO",
+      "description": "I check whether Google can crawl and index key pages, then review canonicals, redirects, the sitemap, broken links and obvious mobile performance issues. You get a list of fixes in priority order."
     },
     {
-      "heading": "Internal links & content planning",
-      "description": "Connect related services and useful guides with descriptive links. Recommend content that adds real information and supports the questions customers bring."
+      "heading": "Content planning",
+      "description": "I identify questions your current pages leave unanswered and recommend useful updates or new content where there’s a distinct customer need."
     },
     {
-      "heading": "Local relevance & progress review",
-      "description": "Where location matters, review genuine service-area information and relevant local search needs. With the required access, review impressions, clicks and enquiries to decide the next priorities."
+      "heading": "Progress reporting",
+      "description": "I review search impressions and clicks in Search Console when access is available, and enquiries in GA4 when tracking is configured. Each review ends with the next priorities."
     }
   ],
   "receive": [
-    "A prioritised website and search review",
-    "An agreed keyword-to-page plan",
-    "Scoped page updates and a progress-review approach"
+    "A prioritised website review and a list of fixes",
+    "A keyword-to-page plan for your main services",
+    "Agreed changes and a clear review schedule when implementation is in scope"
   ],
-  "prepare": "Bring your website address, main services, real service locations and business goals. Existing Google Search Console and GA4 access help establish a starting point. We agree whether the work is an initial review, implementation project or ongoing support.",
-  "note": "No first-place ranking, traffic number or fixed result date is promised. Scope and fees are agreed after reviewing the website. SEO and paid advertising serve different needs and can be planned together when appropriate.",
+  "prepare": "Bring your website address, main services, service areas and business goals to the consultation. We’ll discuss what customers look for, what’s already working and what would make a useful first project.",
+  "note": "If Search Console or GA4 data is available, I’ll use it to establish a starting point and agree how we’ll review progress.",
   "faqs": [
     {
-      "question": "How is SEO different from Google Ads?",
-      "answer": "Google Ads pays for advertising placements and requires an advertising budget. SEO improves the website and its organic search foundations. The right mix depends on your goals, competition and how quickly you need to test demand."
+      "question": "How much do SEO services cost in Siliguri?",
+      "answer": "I quote after reviewing the size and condition of your site, your goals, the competition and how much implementation you need. An initial review, a defined implementation project and ongoing support each have a different scope. I explain what’s included before work begins."
+    },
+    {
+      "question": "Can I hire you as an SEO consultant?",
+      "answer": "Yes. We can start with advice and a prioritised plan for your team, or agree which changes I’ll implement and review with you."
     },
     {
       "question": "How long does SEO take?",
-      "answer": "Changes need time to be discovered and assessed, and outcomes vary with the site and market. We agree review points and measure the available evidence instead of promising a fixed ranking date."
+      "answer": "Timing depends on your website, the work involved and how quickly search engines discover the changes. We agree review points at the start and use the available data to decide what to do next."
     },
     {
       "question": "What does local SEO include?",
-      "answer": "We check how customers search for your services, which pages should answer those searches and how clearly the site explains where you work. If you have an eligible Google Business Profile, we can also review how it presents your services and contact details."
+      "answer": "I review the customer searches you want to appear for, your service-area information and the pages that answer those searches. If your business has an eligible Google Business Profile, we can also look at how it presents your services and contact details."
     },
     {
       "question": "Do I need to rebuild my website for SEO?",
-      "answer": "Often the starting work is improving existing content, headings, links and technical issues. A rebuild is considered only when the current website creates limits that smaller changes cannot reasonably resolve."
+      "answer": "We can usually start with improvements to your existing pages, navigation and technical setup. I’ll explain if a limitation needs more substantial work."
+    },
+    {
+      "question": "How is SEO different from Google Ads?",
+      "answer": "Google Ads pays for ad placements. SEO improves the pages and technical foundations that support organic visibility. We can plan both around your business goals."
     }
-  ]
+  ],
+  "practitioner_link": "About Talha Alam",
+  "faq_title": "SEO pricing and common questions",
+  "process": [
+    {
+      "heading": "Review and prioritise",
+      "description": "We review your website, the services that matter to your business and any search data you can share. I suggest the first priorities."
+    },
+    {
+      "heading": "Agree and implement",
+      "description": "We decide what you want advice on and what I’ll change. If implementation is part of the scope, I apply the agreed changes and check them on the site."
+    },
+    {
+      "heading": "Measure and refine",
+      "description": "We review the available search and enquiry data, check what changed on the site and decide where to focus next."
+    }
+  ],
+  "consultation": {
+    "label": "Book an SEO consultation",
+    "heading": "Let’s review your website",
+    "description": "Share your website, the services you want customers to find and where you serve them. We’ll discuss what to improve first."
+  }
 }

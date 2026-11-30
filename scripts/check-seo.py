@@ -95,7 +95,7 @@ for route, config in CONFIG.items():
     source = (DIST / route.strip('/') / 'index.html').read_text()
     page = Page(source)
     pages[route] = page
-    assert page.title == config['title'] + ' | DigitalTalha', (route, 'title')
+    assert page.title == (config.get('title_tag') or config['title'] + ' | DigitalTalha'), (route, 'title')
     assert page.canonicals == [DOMAIN + route], (route, 'canonical')
     required = ['description', 'robots', 'og:title', 'og:description', 'og:url',
                 'og:type', 'og:site_name', 'og:image', 'og:image:alt',
@@ -105,6 +105,7 @@ for route, config in CONFIG.items():
     assert page.meta['description'] == [config['description']], route
     assert page.meta['og:title'] == [page.title], route
     assert page.meta['og:description'] == page.meta['description'], route
+    assert page.meta['twitter:title'] == [page.title], route
     assert page.meta['twitter:description'] == page.meta['description'], route
     assert page.meta['og:url'] == [DOMAIN + route], route
     assert 80 <= len(config['description']) <= 180, (route, 'description length')
@@ -122,6 +123,7 @@ for route, config in CONFIG.items():
         assert not any(key in node for key in ['aggregateRating', 'review', 'dateModified']), (route, 'unverified facts')
     page_node = next(node for node in nodes if node.get('@id') == DOMAIN + route + '#webpage')
     assert page_node['url'] == DOMAIN + route, route
+    assert page_node['name'] == page.title, route
     assert page_node['description'] == config['description'], route
     if config.get('service'):
         service = next(node for node in nodes if node.get('@type') == 'Service' and node['name'] == config['service'])

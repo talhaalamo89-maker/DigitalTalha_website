@@ -423,6 +423,22 @@ content:
           - {name: accent, label: Hero heading · highlighted line, type: string, required: true}
           - {name: intro, label: Hero introduction, type: text, required: true}
           - {name: overview, label: Overview, type: text, required: true}
+          - {name: practitioner_link, label: About link text, type: string}
+          - {name: faq_title, label: Pricing and FAQs heading, type: string}
+          - name: process
+            label: SEO process
+            type: object
+            fields:
+              - {name: heading, label: Heading, type: string, required: true}
+              - {name: description, label: Description, type: text, required: true}
+            list: true
+          - name: consultation
+            label: SEO consultation call to action
+            type: object
+            fields:
+              - {name: label, label: Button label, type: string, required: true}
+              - {name: heading, label: Final heading, type: string, required: true}
+              - {name: description, label: Final message, type: text, required: true}
           - {name: fit, label: Who this is for, type: text, required: true}
           - name: includes
             label: What’s included
@@ -967,7 +983,9 @@ content:
         format: json
         operations: {rename: false, delete: false}
         fields:
-          - {name: title, label: SEO title, type: string, required: true, description: The site adds “| DigitalTalha” automatically.}
+          - {name: title, label: SEO title, type: string, required: true, description: Used with the DigitalTalha suffix when no custom title tag is set.}
+          - {name: title_tag, label: Full title tag, type: string, description: Used as written when set.}
+          - {name: area_served, label: Service city in structured data, type: string}
           - name: description
             label: Meta description
             type: text

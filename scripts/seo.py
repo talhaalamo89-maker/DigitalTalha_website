@@ -45,6 +45,10 @@ def breadcrumb(path, metadata):
     return '<nav class="breadcrumb" aria-label="Breadcrumb">' + separator.join(parts) + '</nav>'
 
 
+def page_title(config):
+    return config.get('title_tag') or f"{config['title']} | DigitalTalha"
+
+
 def structured_data(path, metadata):
     config = metadata[path]
     url = DOMAIN + path
@@ -64,7 +68,7 @@ def structured_data(path, metadata):
     }
     webpage = {
         '@type': config.get('type', 'WebPage'), '@id': page_id,
-        'url': url, 'name': config['title'] + ' | DigitalTalha',
+        'url': url, 'name': page_title(config),
         'description': config['description'], 'isPartOf': {'@id': site_id},
         'inLanguage': 'en-IN'
     }
@@ -147,7 +151,7 @@ def structured_data(path, metadata):
 
 def head(path, metadata, noindex=False, staging=False):
     config = metadata[path]
-    title = config['title'] + ' | DigitalTalha'
+    title = page_title(config)
     description = config['description']
     url = DOMAIN + path
     robots = 'noindex, follow' if noindex or config.get('noindex') or staging else 'index, follow, max-image-preview:large'

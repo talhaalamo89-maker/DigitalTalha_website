@@ -20,23 +20,43 @@
     });
     result.textContent = count ? `${count} project${count === 1 ? '' : 's'} found` : 'No projects match your search. Try “hospital” or “Meta”.';
   });
+  // Analytics: one small helper; only fixed, low-cardinality values (never form input) go to the dataLayer.
+  const track=(event, params) => { window.dataLayer=window.dataLayer||[]; window.dataLayer.push(Object.assign({event}, params)); };
+  const SERVICES={'google ads':'google_ads','meta ads':'meta_ads','website creation':'website_creation','seo':'seo','not sure yet':'not_sure','general':'general'};
+  const serviceName=value => SERVICES[String(value||'general').trim().toLowerCase()] || 'other';
+  const PAGE_SERVICES={'/google-ads/':'google_ads','/meta-ads/':'meta_ads','/website-creation/':'website_creation','/seo/':'seo'};
+  document.addEventListener('click', event => {
+    const link=event.target?.closest?.('a.btn[href]');
+    if(!link || !/^(\/contact\/|#contact)/.test(link.getAttribute('href')||'')) return;
+    const path=window.location?.pathname||'/';
+    const place=link.closest('.site-header')?'header':link.closest('.hero, .page-hero')?'hero':'content';
+    const service=PAGE_SERVICES[path]||'general';
+    const cta=link.dataset?.cta || (place==='header'?'book_consultation':service==='seo'?'book_seo_consultation':path.startsWith('/projects/')?'discuss_website':'book_consultation');
+    track('cta_click', {cta_id:cta, cta_location:place, service_name:service});
+  });
   document.querySelectorAll('[data-enquiry]').forEach(form => {
     const status=form.querySelector('[role="status"]');
     const submit=form.querySelector('[type="submit"]');
+    let started=false;
+    form.addEventListener('input', () => { if(started) return; started=true; track('form_start', {form_type:'contact'}); });
     form.addEventListener('submit', async event => {
       event.preventDefault(); if(!form.reportValidity()) return;
-      const selectedService=form.querySelector('[name="service"]')?.value || form.dataset.service || 'general';
+      const selectedService=serviceName(form.querySelector('[name="service"]')?.value || form.dataset.service);
+      let errorCategory='unavailable';
       submit.disabled=true; submit.textContent='Sending…'; status.textContent=''; status.classList.remove('error');
       try {
         const response=await fetch('/api/enquiry.php', {method:'POST',body:new FormData(form),headers:{Accept:'application/json'}});
         const type=response.headers.get('content-type')||'';
         if(!type.includes('application/json')) throw new Error('The enquiry form is temporarily unavailable. Please try again later.');
         const data=await response.json();
-        if(!response.ok || !data.ok) throw new Error(data.message||'Your enquiry could not be sent. Please try again.');
+        if(!response.ok || !data.ok) { errorCategory='server'; throw new Error(data.message||'Your enquiry could not be sent. Please try again.'); }
         status.textContent='Your enquiry was accepted for delivery. I’ll review your details and get back to you.';
         form.reset();
-        window.dataLayer=window.dataLayer||[]; window.dataLayer.push({event:'generate_lead',form_id:form.id,service:selectedService});
-      } catch(error) { status.classList.add('error'); status.textContent=error.message || 'Your enquiry could not be sent. Please try again.'; }
+        track('generate_lead', {form_type:'contact', service_name:selectedService});
+      } catch(error) {
+        status.classList.add('error'); status.textContent=error.message || 'Your enquiry could not be sent. Please try again.';
+        track('form_error', {form_type:'contact', error_category:errorCategory});
+      }
       finally { submit.disabled=false; submit.textContent=submit.dataset.label; }
     });
   });

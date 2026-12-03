@@ -1,0 +1,111 @@
+{
+  "schema_version": "1.0",
+  "client": "digitaltalha",
+  "site": "https://digitaltalha.com",
+  "site_type": "lead_gen",
+  "status": "draft",
+  "approved_by": null,
+  "approved_on": null,
+  "notes": "GA4 G-18YDLS8R8X via GTM-NMMW3MLB. Site code pushes dataLayer events from assets/site.js; GTM maps them to GA4. Same Custom Event triggers are reused later for Google Ads / Meta tags.",
+  "events": [
+    {
+      "name": "generate_lead",
+      "priority": "core",
+      "producer": "code",
+      "trigger": "dataLayer push in assets/site.js after /api/enquiry.php returns ok:true (once per accepted submission); GTM Custom Event trigger 'Trigger - CE - generate_lead'",
+      "key_event": true,
+      "counting": "once_per_session",
+      "parameters": [
+        {"name": "form_type", "allowed_values": ["contact"], "custom_dimension": true},
+        {"name": "service_name", "allowed_values": ["google_ads", "meta_ads", "website_creation", "seo", "not_sure", "general"], "custom_dimension": true}
+      ],
+      "test_id": "T-01",
+      "status": "planned"
+    },
+    {
+      "name": "cta_click",
+      "priority": "core",
+      "producer": "code",
+      "trigger": "Click on an element with data-cta attribute (consultation buttons); dataLayer push in assets/site.js; GTM Custom Event trigger 'Trigger - CE - cta_click' plus filtered 'Trigger - CE - cta_click - SEO consultation' (cta_id = book_seo_consultation)",
+      "key_event": false,
+      "parameters": [
+        {"name": "cta_id", "allowed_values": ["book_consultation", "book_seo_consultation", "discuss_website"], "custom_dimension": true},
+        {"name": "cta_location", "allowed_values": ["header", "hero", "content", "footer_cta"], "custom_dimension": true},
+        {"name": "service_name", "allowed_values": ["google_ads", "meta_ads", "website_creation", "seo", "general"], "custom_dimension": true}
+      ],
+      "test_id": "T-02",
+      "status": "planned"
+    },
+    {
+      "name": "form_start",
+      "priority": "diagnostic",
+      "producer": "code",
+      "trigger": "First input in the enquiry form, once per page load; replaces enhanced measurement form interactions (to be switched off)",
+      "key_event": false,
+      "parameters": [
+        {"name": "form_type", "allowed_values": ["contact"], "custom_dimension": true}
+      ],
+      "test_id": "T-03",
+      "status": "planned"
+    },
+    {
+      "name": "form_error",
+      "priority": "diagnostic",
+      "producer": "code",
+      "trigger": "Enquiry request fails (server rejected or network/unavailable); not on browser validation keystrokes",
+      "key_event": false,
+      "parameters": [
+        {"name": "form_type", "allowed_values": ["contact"], "custom_dimension": true},
+        {"name": "error_category", "allowed_values": ["server", "unavailable"], "custom_dimension": false}
+      ],
+      "test_id": "T-04",
+      "status": "planned"
+    },
+    {
+      "name": "whatsapp_click",
+      "priority": "core",
+      "producer": "gtm",
+      "trigger": "GTM Just Links click, Click URL matches wa.me / api.whatsapp.com / whatsapp: (no such links on the site today; ready for later)",
+      "key_event": false,
+      "parameters": [
+        {"name": "contact_method", "allowed_values": ["whatsapp"], "custom_dimension": true}
+      ],
+      "test_id": "T-05",
+      "status": "planned"
+    },
+    {
+      "name": "phone_click",
+      "priority": "core",
+      "producer": "gtm",
+      "trigger": "GTM Just Links click, Click URL starts with tel: (no such links today)",
+      "key_event": false,
+      "parameters": [
+        {"name": "contact_method", "allowed_values": ["phone"], "custom_dimension": true}
+      ],
+      "test_id": "T-06",
+      "status": "planned"
+    },
+    {
+      "name": "email_click",
+      "priority": "core",
+      "producer": "gtm",
+      "trigger": "GTM Just Links click, Click URL starts with mailto: (no such links today)",
+      "key_event": false,
+      "parameters": [
+        {"name": "contact_method", "allowed_values": ["email"], "custom_dimension": true}
+      ],
+      "test_id": "T-07",
+      "status": "planned"
+    },
+    {
+      "name": "page_view",
+      "priority": "core",
+      "producer": "ga4_enhanced_measurement",
+      "trigger": "Google tag on All Pages (one producer)",
+      "key_event": false,
+      "parameters": [],
+      "test_id": "T-08",
+      "status": "live"
+    }
+  ]
+}

@@ -31,5 +31,5 @@
 
 ## Not done / limits
 - **Key event:** GA4 only lets you star an event after it appears in Admin → Events (can take up to 24 h). `generate_lead` was not listed yet. To do: star it, then set counting to "Once per session".
-- **Live end-to-end** (real site + real backend) is only possible after the site code is deployed (push to `main`) and GTM is published — both need owner approval.
+- **Live check (2026-12-03, after release):** cta_click (header + hero on `/seo/`) and form_start (`/contact/`, once, no enhanced-measurement form events) confirmed on digitaltalha.com with GTM v9. generate_lead was not submitted live (it would send a real enquiry); the first real lead will confirm it.
 - DebugView not used (see above). Tag Assistant needs a user-opened popup or the Tag Assistant extension.

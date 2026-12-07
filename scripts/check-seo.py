@@ -1,4 +1,5 @@
 """Validate production metadata, schema links, crawlability and preview isolation."""
+from datetime import date, timedelta
 from collections import Counter
 from html.parser import HTMLParser
 from pathlib import Path
@@ -172,6 +173,10 @@ root = ET.parse(DIST / 'sitemap.xml').getroot()
 urls = [item.text for item in root.findall('{*}url/{*}loc')]
 expected = [] if STAGING else [DOMAIN+p for p, c in CONFIG.items() if not c.get('noindex')]
 assert sorted(urls) == sorted(expected) and len(set(urls)) == len(urls), 'sitemap'
+for item in root.findall('{*}url'):
+    modified = item.findtext('{*}lastmod')
+    if modified is not None:
+        assert date.fromisoformat(modified) <= date.today() + timedelta(days=1), ('sitemap lastmod', modified)
 for url in urls:
     route = urlsplit(url).path
     assert pages[route].canonicals == [url] and 'noindex' not in pages[route].meta['robots'][0], url

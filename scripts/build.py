@@ -4,6 +4,7 @@ from pathlib import Path
 from html import escape
 from cms_content import asset_info, attribute, copy_text, copy_value, load_seo
 import posts
+import sitemap_dates
 import json, re, shutil, os
 from seo import head as seo_head, breadcrumb as seo_breadcrumb
 
@@ -363,7 +364,8 @@ def build():
     (OUT/'404.html').write_text(PAGES['/404/'])
     (OUT/'robots.txt').write_text('User-agent: *\nAllow: /\nDisallow: /api/\n' + ('' if STAGING else 'Sitemap: https://digitaltalha.com/sitemap.xml\n'))
     indexable=[] if STAGING else [p for p in PAGES if not SEO[p].get('noindex')]
-    (OUT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join('  <url><loc>'+DOMAIN+p+'</loc></url>\n' for p in indexable)+'</urlset>\n')
+    modified=sitemap_dates.lastmod(indexable)
+    (OUT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join('  <url><loc>'+DOMAIN+p+'</loc>'+(f'<lastmod>{modified[p]}</lastmod>' if p in modified else '')+'</url>\n' for p in indexable)+'</urlset>\n')
     (OUT/'.htaccess').write_text(r'''Options -Indexes
 DirectoryIndex index.html index.php
 ErrorDocument 404 /404.html

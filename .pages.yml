@@ -205,6 +205,9 @@ content:
           - {name: instagram, label: Instagram ↗, type: string, required: true}
           - {name: linkedin, label: LinkedIn ↗, type: string, required: true}
           - {name: facebook, label: Facebook ↗, type: string, required: true}
+          - {name: youtube, label: YouTube ↗, type: string, required: true}
+          - {name: x, label: X ↗, type: string, required: true}
+          - {name: reddit, label: Reddit ↗, type: string, required: true}
           - {name: explore, label: Explore, type: string, required: true}
           - {name: home, label: Home, type: string, required: true}
           - {name: about, label: About, type: string, required: true}

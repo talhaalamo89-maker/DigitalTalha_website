@@ -49,6 +49,17 @@ def page_title(config):
     return config.get('title_tag') or f"{config['title']} | DigitalTalha"
 
 
+# Every public profile, in the same order as the footer, so Google can tie them to one person.
+SOCIAL_PROFILES = [
+    'https://www.instagram.com/_digitaltalha_/',
+    'https://www.linkedin.com/in/talha-alam-798st0/',
+    'https://www.facebook.com/digitaltalha.in',
+    'https://www.youtube.com/@_digitaltalha_',
+    'https://x.com/_digitaltalha_',
+    'https://www.reddit.com/user/Talhaa7770/',
+]
+
+
 def structured_data(path, metadata):
     config = metadata[path]
     url = DOMAIN + path
@@ -56,10 +67,10 @@ def structured_data(path, metadata):
     page_id = url + '#webpage'
     person = {
         '@type': 'Person', '@id': person_id, 'name': 'Talha Alam',
-        'url': DOMAIN + '/about/', 'jobTitle': 'Freelance digital marketer',
+        'url': DOMAIN + '/about/', 'jobTitle': 'Digital marketer',
         'image': DOMAIN + PORTRAIT_SRC,
-        'sameAs': ['https://www.instagram.com/_digitaltalha_/',
-                   'https://www.linkedin.com/in/talha-alam-798st0/']
+        'brand': {'@type': 'Brand', 'name': 'DigitalTalha'},
+        'sameAs': SOCIAL_PROFILES
     }
     website = {
         '@type': 'WebSite', '@id': site_id, 'name': 'DigitalTalha',

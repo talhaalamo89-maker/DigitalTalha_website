@@ -95,7 +95,10 @@ def footer():
         <div class="socials">
             <a href="https://www.instagram.com/_digitaltalha_/" target="_blank" rel="noopener noreferrer">{copy_text('footer', 'instagram')}</a>
             <a href="https://www.linkedin.com/in/talha-alam-798st0/" target="_blank" rel="noopener noreferrer">{copy_text('footer', 'linkedin')}</a>
-            <a href="https://www.facebook.com/profile.php?id=61572897474852" target="_blank" rel="noopener noreferrer">{copy_text('footer', 'facebook')}</a>
+            <a href="https://www.facebook.com/digitaltalha.in" target="_blank" rel="noopener noreferrer">{copy_text('footer', 'facebook')}</a>
+            <a href="https://www.youtube.com/@_digitaltalha_" target="_blank" rel="noopener noreferrer">{copy_text('footer', 'youtube')}</a>
+            <a href="https://x.com/_digitaltalha_" target="_blank" rel="noopener noreferrer">{copy_text('footer', 'x')}</a>
+            <a href="https://www.reddit.com/user/Talhaa7770/" target="_blank" rel="noopener noreferrer">{copy_text('footer', 'reddit')}</a>
         </div></div>{''.join(columns)}</div>
         <div class="footer-bottom"><span>{copy_text('footer', '2026_digitaltalha_all_rights_reserved')}</span>
         <button data-back-top aria-label="Back to top">{copy_text('footer', 'back_to_top')}</button></div>

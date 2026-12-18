@@ -595,7 +595,6 @@ content:
           - {name: glisan_akbari, label: Card heading · first line, type: string, required: true}
           - {name: super_speciality_hospital, label: Card heading · second line, type: string, required: true}
           - {name: planning_and_review_by_talha, label: Planning and review by Talha Alam., type: string, required: true}
-          - {name: built_with_chatgpt_and_codex, label: Built with ChatGPT and Codex., type: string, required: true}
           - {name: view_project, label: View project, type: string, required: true}
           - {name: a_real_website, label: A real website., type: string, required: true}
           - {name: a_closer_look, label: A closer look., type: string, required: true}
@@ -605,7 +604,7 @@ content:
           - {name: a_dedicated_service_page_on, label: A dedicated service page on the live hospital website., type: string, required: true}
           - {name: all_projects, label: All projects, type: string, required: true}
           - {name: marketing_thinking, label: Marketing thinking., type: string, required: true}
-          - {name: ai_assisted_execution, label: AI-assisted execution., type: string, required: true}
+          - {name: ai_assisted_execution, label: Role heading · second line, type: string, required: true}
           - {name: the_decisions_behind_the_pages, label: The decisions behind the pages., type: string, required: true}
           - {name: page_titles_descriptions, label: Page titles & descriptions, type: string, required: true}
           - {name: headings_service_content, label: Headings & service content, type: string, required: true}

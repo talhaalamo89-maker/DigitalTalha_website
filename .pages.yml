@@ -534,8 +534,31 @@ content:
               - {name: heading, label: Heading, type: string, required: true}
               - {name: description, label: Description, type: text, required: true}
             list: true
-          - {name: seo_description, label: Seo description, type: text, required: true}
-          - {name: seo_note, label: Seo note, type: text, required: true}
+          - {name: results_intro, label: Results introduction, type: text, required: true}
+          - name: results
+            label: Results
+            type: object
+            required: true
+            fields:
+              - {name: value, label: Number, type: string, required: true}
+              - {name: label, label: What the number measures, type: string, required: true}
+              - {name: description, label: Explanation, type: text, required: true}
+              - {name: source, label: Source and date, type: string, required: true}
+              - {name: check_url, label: Public check link (optional), type: string, pattern: '^https://[^\s]+$'}
+              - {name: check_label, label: Public check link text (optional), type: string}
+            list: true
+          - name: timeline
+            label: Timeline
+            type: object
+            required: true
+            fields:
+              - {name: date, label: Dates, type: string, required: true}
+              - {name: heading, label: Heading, type: string, required: true}
+              - {name: description, label: Description, type: text, required: true}
+            list: true
+          - {name: seo_description, label: What happens next, type: text, required: true}
+          - {name: seo_note, label: Results note, type: text, required: true}
+          - {name: results_label, label: Results date label, type: string, required: true}
           - {name: captured_label, label: Screenshot date label, type: string, required: true}
           - name: desktop
             label: Desktop screenshot
@@ -614,6 +637,14 @@ content:
           - {name: glisan_akbari_hospital, label: Case study heading · first line, type: string, required: true}
           - {name: website_project, label: Case study heading · highlighted line, type: string, required: true}
           - {name: healthcare_website_purnea_bihar, label: 'Healthcare website · Purnea, Bihar', type: string, required: true}
+          - {name: the_results, label: The results, type: string, required: true}
+          - {name: results_heading_1, label: Results heading · first line, type: string, required: true}
+          - {name: results_heading_2, label: Results heading · highlighted line, type: string, required: true}
+          - {name: results_recorded, label: Results recorded, type: string, required: true}
+          - {name: the_timeline, label: The timeline, type: string, required: true}
+          - {name: timeline_heading_1, label: Timeline heading · first line, type: string, required: true}
+          - {name: timeline_heading_2, label: Timeline heading · second line, type: string, required: true}
+          - {name: timeline_intro, label: Timeline introduction, type: text, required: true}
       - name: campaign-card
         label: Meta Ads project card
         type: file

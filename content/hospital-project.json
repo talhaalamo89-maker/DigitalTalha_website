@@ -6,11 +6,72 @@
   "department_url": "https://glisanhospitalpurnia.in/services/urologist-in-purnia",
   "service_url": "https://glisanhospitalpurnia.in/services/kidney-stone-treatment-in-purnia",
   "location": "Purnea, Bihar",
-  "role": "Website planning, SEO direction & quality review",
-  "summary": "I planned and reviewed a hospital website that helps patients find the right department, read about their care options and request a consultation.",
-  "role_description": "I planned the website and applied my digital marketing and SEO fundamentals. ChatGPT and Codex helped build it; I reviewed the output, identified issues and directed corrections.",
-  "context": "Created as part of my work with the hospital.",
+  "role": "Website build, SEO, tracking and WhatsApp ads",
+  "summary": "I built the hospital’s first website, then set up Google Search, tracking and WhatsApp ads around it. Today Google lists 53 of its 54 pages, it leads Google for “urologist in purnia” and two small ads brought 71 WhatsApp enquiries in 6 days.",
+  "role_description": "I planned and built the website and applied my digital marketing and SEO fundamentals. ChatGPT and Codex helped write the code; I reviewed the output, identified issues and directed corrections. After launch I set up Search Console, Analytics and enquiry tracking, fixed indexing issues and ran the hospital’s click-to-WhatsApp ads.",
+  "context": "Created as part of my work with the hospital. Results shared with the hospital’s permission.",
   "goal": "Help visitors understand the hospital’s services, find relevant doctor information and see how to take the next step. The structure connects departments with individual care topics and contact options.",
+  "results_intro": "Totals measured in December 2026, about ten weeks after the work began. They come from Google Search Console, Google PageSpeed Insights and Meta. No patient details, revenue or ad spend are shared.",
+  "results": [
+    {
+      "value": "53 of 54",
+      "label": "pages in Google’s index",
+      "description": "The website has 54 pages. I built 46 of them; the other 8 were added later by the hospital’s CRM. Google had indexed 53 of the 54 on 18 December 2026.",
+      "source": "Google Search Console, 18 Dec 2026"
+    },
+    {
+      "value": "99/100",
+      "label": "mobile speed score for the homepage",
+      "description": "Every page tested also scored 100 for accessibility, best practices and SEO. Scores move a few points between test runs.",
+      "source": "Google PageSpeed Insights, 18 Dec 2026",
+      "check_url": "https://pagespeed.web.dev/analysis?url=https%3A%2F%2Fglisanhospitalpurnia.in%2F",
+      "check_label": "Run the test yourself"
+    },
+    {
+      "value": "1.2",
+      "label": "average Google position for “urologist in purnia”",
+      "description": "The hospital’s website appears at the top of Google for its main local search. Average position counts 1 as the first result.",
+      "source": "Google Search Console, 1 to 14 Dec 2026"
+    },
+    {
+      "value": "71",
+      "label": "WhatsApp enquiries in 6 days",
+      "description": "Two small click-to-WhatsApp ads, one for a free health camp and one with a urology video, opened 71 new WhatsApp chats with the hospital.",
+      "source": "Meta Ads, 12 to 17 Dec 2026"
+    }
+  ],
+  "timeline": [
+    {
+      "date": "5 Oct to 6 Nov",
+      "heading": "Built the website",
+      "description": "Home, doctor, contact and FAQ pages, a blog and 37 department pages across urology, neurology, ENT, general medicine and anaesthesiology."
+    },
+    {
+      "date": "18 to 22 Nov",
+      "heading": "Connected Google",
+      "description": "Set up Google Tag Manager and Search Console, then fixed the crawl and indexing issues Google reported."
+    },
+    {
+      "date": "30 Nov to 11 Dec",
+      "heading": "Measured enquiries",
+      "description": "Added call and WhatsApp tap tracking, Google Analytics 4, Microsoft Clarity and privacy and cookie notices."
+    },
+    {
+      "date": "8 to 9 Dec",
+      "heading": "Added expert content",
+      "description": "Published a kidney stone symptoms article reviewed by the hospital’s urologist, and fixed doctor details and site-wide HTTPS redirects."
+    },
+    {
+      "date": "9 to 17 Dec",
+      "heading": "Grew social reach",
+      "description": "Optimised the doctor’s social profiles and posted videos on 7 platforms."
+    },
+    {
+      "date": "12 to 17 Dec",
+      "heading": "Ran WhatsApp ads",
+      "description": "Launched two click-to-WhatsApp ads that brought 71 enquiries in 6 days."
+    }
+  ],
   "decisions": [
     {
       "heading": "Organise care around the visitor",
@@ -25,9 +86,10 @@
       "description": "The department layout adapts from desktop to mobile. These are actual screenshots of the live site, with the mobile contact options visible."
     }
   ],
-  "seo_status": "SEO work ongoing",
-  "seo_description": "SEO is an ongoing part of this project. The reviewed pages already include descriptive titles, meta descriptions, headings and links between departments and services. Content and SEO refinement continue.",
-  "seo_note": "This case study documents the website and my contribution. Traffic, ranking and enquiry results have not been measured for this case study.",
+  "seo_status": "Results December 2026",
+  "seo_description": "SEO continues. Next steps are more expert-reviewed articles, faster doctor pages and switching on website-to-CRM tracking, so website enquiries can be counted alongside WhatsApp chats.",
+  "seo_note": "Figures are totals from the hospital’s accounts and public tools, recorded in December 2026. Rankings, scores and enquiry counts change over time.",
+  "results_label": "18 December 2026",
   "captured_on": "2026-11-10",
   "captured_label": "10 November 2026",
   "desktop": {

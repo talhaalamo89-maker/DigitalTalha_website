@@ -65,6 +65,20 @@ def install(site):
         image, width, height, _ = asset_info(copy_value('campaign-card', 'image'))
         return f'<article class="project-feature" data-project><a class="project-art" href="{route}" aria-label="Read the Meta lead-generation practice project"><img src="{image}" width="{width}" height="{height}" loading="lazy" alt="{attribute('campaign-card', 'urbanfit_practice_campaign_structure_in')}"></a><div class="project-info"><span class="label">{copy_text('campaign-card', 'practice_project_meta_ads')}</span><h{level}><a href="{route}">{copy_text('campaign-card', 'meta_lead_generation_campaign_guide')}</a></h{level}><p>{copy_text('campaign-card', 'explore_the_research_landing_page')}</p><div class="project-tags"><span>{copy_text('campaign-card', 'research')}</span><span>{copy_text('campaign-card', 'landing_page')}</span><span>{copy_text('campaign-card', 'tracking')}</span></div>'+link(copy_value('campaign-card', 'read_the_project'),route)+('<p class="project-note">' + copy_text('campaign-card', 'a_hypothetical_fitness_studio_a') + '</p></div></article>')
 
+    def hero_proof():
+        # Real client numbers in the first screen, so visitors see evidence before they scroll.
+        proof = copy_value('home', 'hero_proof')
+        stats = ''.join(f'<li><strong>{e(row["value"])}</strong><span>{e(row["label"])}</span></li>'
+                        for row in proof['items'])
+        return (f'<div class="hero-proof"><p class="label">{e(proof["label"])}</p><ul>{stats}</ul>'
+                f'{link(proof["link_label"], site["HOSPITAL_PROJECT"]["route"])}</div>')
+
+    def closing_cta():
+        cta = copy_value('home', 'closing_cta')
+        return ('<section class="section-sm wrap"><div class="case-cta home-cta"><div>'
+                f'<h2>{e(cta["heading"])}</h2><p>{e(cta["description"])}</p></div>'
+                f'<div class="case-cta-actions">{button(cta["button"], "/contact/", "btn-primary")}</div></div></section>')
+
     def home():
         hero = (
             '<section class="wrap hero"><div class="hero-content">'
@@ -74,7 +88,8 @@ def install(site):
             f'<p class="hero-copy">{copy_text("home", "i_m_talha_alam_i")}</p>'
             '<div class="button-row">'
             f'{button(copy_value("home", "let_s_talk"), "/contact/", "btn-primary")}'
-            f'{link(copy_value("home", "explore_my_services"), "#services")}</div></div>'
+            f'{link(copy_value("home", "explore_my_services"), "#services")}</div>'
+            f'{hero_proof()}</div>'
             f'{portrait("/")}</section>'
         )
         work = (
@@ -102,7 +117,8 @@ def install(site):
             f'{link(copy_value("home", "get_to_know_me"), "/about/")}</div></div></section>'
         )
         questions = [(row['question'], row['answer']) for row in copy_value('home', 'questions')]
-        return hero + work + cards + about + journey() + faq(questions, copy_value('home', 'faq_heading'))
+        return (hero + work + cards + about + journey() + faq(questions, copy_value('home', 'faq_heading'))
+                + closing_cta())
 
     def services_page():
         hero='<section class="page-hero"><div class="wrap">'+breadcrumb('Services')+('<h1>' + copy_text('services-overview', 'digital_marketing') + '<br> <span class="accent">' + copy_text('services-overview', 'website_design_services') + '</span></h1><p>' + copy_text('services-overview', 'compare_google_ads_meta_ads') + '</p></div></section>')

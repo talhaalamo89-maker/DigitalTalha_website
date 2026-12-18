@@ -24,6 +24,12 @@ def load_posts():
             if not isinstance(post.get(field), str) or not post[field].strip():
                 raise ValueError(f'{path.name}: {field} is required to publish')
         post['date'] = date.fromisoformat(post['date']).isoformat()
+        if post.get('updated'):
+            post['updated'] = date.fromisoformat(post['updated']).isoformat()
+            if post['updated'] <= post['date']:
+                raise ValueError(f'{path.name}: the update date must be after the publication date')
+        else:
+            post.pop('updated', None)
         if post.get('image'):
             asset_info(post['image'])
             if not post.get('image_alt', '').strip():
@@ -37,6 +43,7 @@ def seo_fields(post):
         'title': post['seo_title'], 'description': post['seo_description'],
         'label': post['title'], 'headline': ' '.join(post['title'].split()),
         'date_published': post['date'], 'article': True, 'blog_post': True,
+        **({'date_modified': post['updated']} if post.get('updated') else {}),
         **({'image': post['image'], 'image_alt': post['image_alt']} if post.get('image') else {}),
     }
 
@@ -79,10 +86,18 @@ def cover(post, eager=False):
     return f'<img src="{path}" width="{width}" height="{height}" alt="{alt}" {priority} decoding="async">'
 
 
+def date_label(value):
+    return date.fromisoformat(value[:10]).strftime('%d %B %Y').lstrip('0')
+
+
 def published_time(post):
     published = post['date']
-    label = date.fromisoformat(published).strftime('%d %B %Y').lstrip('0')
-    return f'<time datetime="{published}">{label}</time>'
+    return f'<time datetime="{published}">{date_label(published)}</time>'
+
+
+def updated_time(value):
+    """Show readers, and search engines, when a published article was last revised."""
+    return f'<span>Updated <time datetime="{value}">{date_label(value)}</time></span>' if value else ''
 
 
 def listing(posts, breadcrumb):
@@ -114,7 +129,7 @@ def render(route, post, breadcrumb, link):
         '<article>'
         f'<header class="page-hero blog-hero"><div class="wrap blog-reading">{breadcrumb(route)}'
         f'<h1>{title}</h1><p>{summary}</p><div class="article-meta"><a href="/about/">Talha Alam</a>'
-        f'{published_time(post)}</div></div></header>'
+        f'{published_time(post)}{updated_time(post.get("updated"))}</div></div></header>'
         f'<div class="wrap blog-reading prose blog-body">{cover(post, eager=True)}{markdown(post["body"])}'
         f'<div class="blog-back">{link("Back to the blog", BLOG_PATH)}</div></div></article>'
     )

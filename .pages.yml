@@ -48,6 +48,29 @@ content:
           - {name: you_work_directly_with_me, label: 'You work directly with me on your ads, website and the thinking…', type: string, required: true}
           - {name: i_m_a_bba_student, label: I’m a BBA student at Amity University with structured digital…, type: text, required: true}
           - {name: faq_heading, label: FAQ heading, type: string, required: true}
+          - name: hero_proof
+            label: Hero client results
+            type: object
+            required: true
+            fields:
+              - {name: label, label: Small heading, type: string, required: true}
+              - name: items
+                label: Results
+                type: object
+                required: true
+                list: {min: 1, max: 3}
+                fields:
+                  - {name: value, label: Number, type: string, required: true}
+                  - {name: label, label: What it means, type: string, required: true}
+              - {name: link_label, label: Case study link text, type: string, required: true}
+          - name: closing_cta
+            label: Closing call to action
+            type: object
+            required: true
+            fields:
+              - {name: heading, label: Heading, type: string, required: true}
+              - {name: description, label: Description, type: text, required: true}
+              - {name: button, label: Button text, type: string, required: true}
       - name: about
         label: About
         type: file
@@ -721,6 +744,12 @@ content:
         required: true
         options:
           format: yyyy-MM-dd
+      - name: updated
+        label: Last updated
+        type: date
+        description: Optional. Set it only after a real content update. It shows as “Updated” on the post.
+        options:
+          format: yyyy-MM-dd
       - {name: summary, label: Excerpt, type: text, required: true}
       - {name: image, label: Cover and social sharing image, type: image}
       - {name: image_alt, label: Cover image alt text, type: string, description: Required when the post has a cover image.}
@@ -989,6 +1018,11 @@ content:
             type: string
             required: true
             pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\+\d{2}:\d{2}|Z)$
+          - name: date_modified
+            label: Last updated date
+            type: string
+            description: Optional, as yyyy-mm-dd. Set it only after a real content update.
+            pattern: ^\d{4}-\d{2}-\d{2}$
           - {name: image, label: Social sharing image, type: image}
           - {name: image_alt, label: Social image alt text, type: string}
       - name: seo-404

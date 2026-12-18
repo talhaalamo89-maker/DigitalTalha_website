@@ -90,18 +90,18 @@
   "seo_description": "SEO continues. Next steps are more expert-reviewed articles, faster doctor pages and switching on website-to-CRM tracking, so website enquiries can be counted alongside WhatsApp chats.",
   "seo_note": "Figures are totals from the hospital’s accounts and public tools, recorded in December 2026. Rankings, scores and enquiry counts change over time.",
   "results_label": "18 December 2026",
-  "captured_on": "2026-11-10",
-  "captured_label": "10 November 2026",
+  "captured_on": "2026-12-18",
+  "captured_label": "18 December 2026",
   "desktop": {
-    "file": "/assets/projects/hospital-department-desktop.webp",
+    "file": "/assets/projects/hospital-department-desktop-2026-12.webp",
     "alt": "Live Glisan Akbari hospital urology page on desktop, with service information and consultation options"
   },
   "mobile": {
-    "file": "/assets/projects/hospital-department-mobile.webp",
+    "file": "/assets/projects/hospital-department-mobile-2026-12.webp",
     "alt": "Live hospital urology page on mobile, with a responsive layout and call and appointment buttons"
   },
   "detail": {
-    "file": "/assets/projects/hospital-service-desktop.webp",
+    "file": "/assets/projects/hospital-service-desktop-2026-12.webp",
     "alt": "Live kidney stone service page with a topic-specific heading, doctor information and consultation links"
   }
 }

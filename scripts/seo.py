@@ -129,7 +129,8 @@ def structured_data(path, metadata):
             **({'image': DOMAIN + asset_path(config.get('image') or 'meta-campaign.webp')}
                if config.get('image') or not config.get('blog_post') else {}),
             'articleSection': 'Digital marketing' if config.get('blog_post') else 'Digital marketing practice projects',
-            'datePublished': config['date_published']
+            'datePublished': config['date_published'],
+            **({'dateModified': config['date_modified']} if config.get('date_modified') else {})
         })
         webpage['mainEntity'] = {'@id': url + '#article'}
     if config.get('project'):
@@ -184,6 +185,8 @@ def head(path, metadata, noindex=False, staging=False):
         # Service art is the LCP candidate even when the social card uses a different image.
         preload = f'<link rel="preload" as="image" href="{e(SERVICE_IMAGES[path])}" fetchpriority="high">'
     published = f'<meta property="article:published_time" content="{e(config['date_published'])}">' if article else ''
+    if article and config.get('date_modified'):
+        published += f'<meta property="article:modified_time" content="{e(config['date_modified'])}">'
     # A late font swap moves the homepage portrait when the hero text rewraps.
     if path == '/':
         fonts = f'<link rel="stylesheet" href="{POPPINS}optional">'

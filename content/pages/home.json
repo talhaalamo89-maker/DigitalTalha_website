@@ -35,10 +35,33 @@
   "four_connected_services": "Four connected services",
   "the_person_behind_the_work": "The person behind the work",
   "let_s_talk": "Book a free consultation",
-  "freelance_digital_marketer": "Digital marketing",
-  "for_small_businesses": "for small businesses.",
+  "freelance_digital_marketer": "More enquiries",
+  "for_small_businesses": "for your business.",
   "help_more_customers_find_you": "Help more customers find you and get in touch.",
-  "i_m_talha_alam_i": "I’m a freelance digital marketer in India. I help small businesses get found and generate enquiries with Google Ads, Meta Ads, SEO and mobile-friendly websites.",
+  "i_m_talha_alam_i": "I’m Talha Alam, a digital marketer. I help businesses get more enquiries online with websites, SEO, Google Ads and Meta Ads, and you work directly with me.",
   "talha_alam_india": "Talha Alam · India",
-  "faq_heading": "Choosing a useful next step."
+  "faq_heading": "Choosing a useful next step.",
+  "hero_proof": {
+    "label": "Recent client results",
+    "items": [
+      {
+        "value": "71",
+        "label": "WhatsApp enquiries in 6 days"
+      },
+      {
+        "value": "Top",
+        "label": "Google result for “urologist in purnia”"
+      },
+      {
+        "value": "53/54",
+        "label": "pages listed on Google"
+      }
+    ],
+    "link_label": "See the hospital case study"
+  },
+  "closing_cta": {
+    "heading": "Want more enquiries from your website?",
+    "description": "Tell me about your business and what you want more of. I’ll review it personally and suggest a useful first step, with no obligation.",
+    "button": "Book a free consultation"
+  }
 }

@@ -120,7 +120,9 @@ for route, config in CONFIG.items():
     for node in all_nodes:
         if '@id' in node and len(node) == 1:
             assert node['@id'] in ids, (route, 'unresolved schema reference', node)
-        assert not any(key in node for key in ['aggregateRating', 'review', 'dateModified']), (route, 'unverified facts')
+        assert not any(key in node for key in ['aggregateRating', 'review']), (route, 'unverified facts')
+        # A revision date is only allowed when the content file records one.
+        assert 'dateModified' not in node or node['dateModified'] == config.get('date_modified'), (route, 'unverified dateModified')
     page_node = next(node for node in nodes if node.get('@id') == DOMAIN + route + '#webpage')
     assert page_node['url'] == DOMAIN + route, route
     assert page_node['name'] == page.title, route
@@ -135,7 +137,10 @@ for route, config in CONFIG.items():
     if config.get('article'):
         article = next(node for node in nodes if node.get('@type') == 'BlogPosting')
         assert ' '.join(page.h1.split()) == article['headline'], (route, 'article headline mismatch')
-        assert page.dates == page.meta['article:published_time'] == [article['datePublished']] == [config['date_published']], route
+        assert page.dates[:1] == page.meta['article:published_time'] == [article['datePublished']] == [config['date_published']], route
+        modified = [config['date_modified']] if config.get('date_modified') else []
+        assert page.dates[1:] == page.meta.get('article:modified_time', []) == modified, (route, 'update date')
+        assert article.get('dateModified') == config.get('date_modified'), (route, 'update date')
     if route in ('/blog/', '/projects/'):
         expected_entries = list(POSTS) if route == '/blog/' else [
             p for p, c in CONFIG.items() if c.get('project') or (c.get('article') and not c.get('blog_post'))

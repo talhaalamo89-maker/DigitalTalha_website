@@ -180,6 +180,12 @@ button { cursor: pointer; }
 .hero h1 .accent { display: block; margin-top: .08em; font-size: .89em; }
 .hero-copy { max-width: 51ch; margin-top: 23px; font-size: clamp(1rem, 1.55vw, 1.16rem); }
 .hero .button-row { margin-top: 29px; }
+.hero-proof { margin-top: 30px; padding-top: 20px; border-top: 1px solid var(--line); }
+.hero-proof ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin: 10px 0 12px; padding: 0; list-style: none; }
+.hero-proof li { display: grid; gap: 3px; align-content: start; }
+.hero-proof strong { color: var(--orange-dark); font: 400 clamp(1.6rem, 2.6vw, 2.1rem)/1 var(--display); }
+.hero-proof span { color: var(--muted); font-size: .8rem; line-height: 1.35; }
+.home-cta { padding: clamp(26px, 4vw, 48px); border: 1px solid #efd1bd; border-radius: var(--radius); background: radial-gradient(ellipse at 12% 10%, #fff4e6, transparent 62%), var(--peach); }
 .profile {
   position: relative;
   isolation: isolate;

@@ -53,10 +53,12 @@ def page_title(config):
 SOCIAL_PROFILES = [
     'https://www.instagram.com/_digitaltalha_/',
     'https://www.linkedin.com/in/talha-alam-798st0/',
+    'https://www.linkedin.com/company/digitaltalha/',
     'https://www.facebook.com/digitaltalha.in',
     'https://www.youtube.com/@digitaltalha_in',
     'https://x.com/_digitaltalha_',
     'https://www.reddit.com/user/Talhaa7770/',
+    'https://medium.com/@digitaltalha',
 ]
 
 

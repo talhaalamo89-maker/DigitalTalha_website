@@ -227,10 +227,12 @@ content:
           - {name: google_ads_meta_ads_seo, label: 'Google Ads, Meta Ads, SEO and website design for small businesses.', type: string, required: true}
           - {name: instagram, label: Instagram ↗, type: string, required: true}
           - {name: linkedin, label: LinkedIn ↗, type: string, required: true}
+          - {name: linkedin_page, label: LinkedIn page ↗, type: string, required: true}
           - {name: facebook, label: Facebook ↗, type: string, required: true}
           - {name: youtube, label: YouTube ↗, type: string, required: true}
           - {name: x, label: X ↗, type: string, required: true}
           - {name: reddit, label: Reddit ↗, type: string, required: true}
+          - {name: medium, label: Medium ↗, type: string, required: true}
           - {name: explore, label: Explore, type: string, required: true}
           - {name: home, label: Home, type: string, required: true}
           - {name: about, label: About, type: string, required: true}

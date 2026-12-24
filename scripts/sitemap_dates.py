@@ -20,6 +20,7 @@ EXTRA = {
     '/meta-ads/': ['content/services/social.json'],
     '/seo/': ['content/services/seo.json'],
     '/website-creation/': ['content/services/website.json', 'content/website-service.json'],
+    '/digital-marketing-for-clinics-hospitals/': ['content/hospital-project.json'],
     '/projects/': ['content/hospital-project.json', 'content/pages/campaign-card.json'],
     '/projects/glisan-akbari-hospital/': ['content/hospital-project.json', 'content/pages/hospital-copy.json'],
     '/how-to-build-a-meta-lead-generation-campaign-from-setup-to-optimization/': ['content/pages/campaign-page.json'],

@@ -83,7 +83,8 @@ def footer():
         ('explore', (('home', '/'), ('about', '/about/'), ('projects', '/projects/'),
                      ('blog', '/blog/'), ('contact', '/contact/'))),
         ('services', (('all_services', '/services/'), ('google_ads', '/google-ads/'),
-                      ('meta_ads', '/meta-ads/'), ('website_creation', '/website-creation/'), ('seo', '/seo/'))),
+                      ('meta_ads', '/meta-ads/'), ('website_creation', '/website-creation/'), ('seo', '/seo/'),
+                      ('for_clinics', '/digital-marketing-for-clinics-hospitals/'))),
         ('let_s_talk_growth', (('free_consultation', '/contact/'), ('send_an_enquiry', '/contact/#enquiry'),
                                ('privacy_policy', '/privacy-policy/'), ('terms_conditions', '/terms-conditions/'))),
     )
@@ -349,6 +350,7 @@ def build():
     page('/google-ads/','Google Ads Management for Small Businesses',service('/google-ads/','Google Ads'))
     page('/meta-ads/','Meta Ads Services',service('/meta-ads/','Meta Ads'))
     page('/seo/','SEO Services for Small Businesses',seo_service())
+    page('/digital-marketing-for-clinics-hospitals/','Digital marketing for clinics and hospitals',clinics_page())
     page('/projects/', 'Projects and Practical Works', projects())
     page(posts.BLOG_PATH, 'Blog', posts.listing(POSTS, seo_breadcrumb(posts.BLOG_PATH, SEO)))
     page(HOSPITAL_PROJECT['route'],'Glisan Akbari Hospital Website Project',hospital_project())

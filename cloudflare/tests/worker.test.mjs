@@ -39,7 +39,7 @@ test('aliases, sitemap, index and slash redirects preserve the blog and portfoli
   for (const [alias, target] of Object.entries({ 'about-me': '/about/', 'contact-me': '/contact/', wordpress: '/seo/', 'site-map': '/sitemap.xml' })) {
     assert.equal(redirectTarget(`https://digitaltalha.com/${alias}/?utm_source=legacy`), `https://digitaltalha.com${target}?utm_source=legacy`);
   }
-  for (const [alias, target] of Object.entries({ 'about-us': '/about/', 'contact-us': '/contact/', service: '/services/', resources: '/blog/', 'category/meta-ads': '/projects/', 'category/uncategorized': '/projects/', 'google-ads-services': '/google-ads/', 'terms-and-conditions': '/terms-conditions/' })) {
+  for (const [alias, target] of Object.entries({ 'about-us': '/about/', 'contact-us': '/contact/', service: '/services/', resources: '/blog/', 'category/meta-ads': '/projects/', 'category/uncategorized': '/projects/', 'google-ads-services': '/google-ads/', 'terms-and-conditions': '/terms-conditions/', home: '/', 'what-are-meta-ads-a-simple-guide-for-beginners': '/how-to-build-a-meta-lead-generation-campaign-from-setup-to-optimization/' })) {
     for (const suffix of ['', '/', '/index.html']) {
       assert.equal(redirectTarget(`https://digitaltalha.com/${alias}${suffix}?utm_source=test`), `https://digitaltalha.com${target}?utm_source=test`);
     }

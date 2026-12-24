@@ -15,6 +15,8 @@ const ALIASES = {
   '/about-me/': '/about/', '/contact-me/': '/contact/',
   '/wordpress/': '/seo/', '/site-map/': '/sitemap.xml',
   '/google-ads-services/': '/google-ads/', '/terms-and-conditions/': '/terms-conditions/',
+  '/home/': '/',
+  '/what-are-meta-ads-a-simple-guide-for-beginners/': '/how-to-build-a-meta-lead-generation-campaign-from-setup-to-optimization/',
 };
 const SHORTLINKS = {
   454: '/about/', 456: '/contact/', 458: '/terms-conditions/', 460: '/privacy-policy/',

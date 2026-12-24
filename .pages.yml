@@ -486,6 +486,8 @@ content:
             fields:
               - {name: question, label: Question, type: string, required: true}
               - {name: answer, label: Answer, type: text, required: true}
+              - {name: link_label, label: Link text (optional), type: string}
+              - {name: link, label: Link address (optional), type: string}
             list: true
           - {name: image, label: Service image · under 100 KB, type: image, required: true}
       - name: service-layout

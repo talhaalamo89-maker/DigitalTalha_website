@@ -830,7 +830,6 @@ content:
               minlength: 80
               maxlength: 180
           - {name: label, label: Breadcrumb label, type: string, required: true}
-          - {name: noindex, label: Keep this page out of Google, type: boolean}
           - {name: image, label: Social sharing image, type: image}
           - {name: image_alt, label: Social image alt text, type: string}
       - name: seo-google-ads

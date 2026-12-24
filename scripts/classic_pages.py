@@ -48,7 +48,7 @@ def install(site):
 
     def faq(questions, title=None):
         title = title or copy_value('service-layout', 'faq_heading')
-        return '<section class="section wrap"><div class="faq-layout"><div>'+eyebrow(copy_value('service-layout', 'faq_eyebrow'))+'<h2>'+e(title)+'</h2></div><div class="faq">'+''.join('<details><summary>'+e(q)+'</summary><p>'+e(a)+'</p></details>' for q,a in questions)+'</div></div></section>'
+        return '<section class="section wrap"><div class="faq-layout"><div>'+eyebrow(copy_value('service-layout', 'faq_eyebrow'))+'<h2>'+e(title)+'</h2></div><div class="faq">'+''.join('<details><summary>'+e(q)+'</summary><p>'+e(a)+'</p>'+''.join(link(*more) for more in extra)+'</details>' for q,a,*extra in questions)+'</div></div></section>'
 
     def journey(steps=None):
         items = steps or copy_value('process', 'items')
@@ -163,7 +163,8 @@ def install(site):
             proof = section(copy_value('service-layout', 'from_the_portfolio'), copy_text('service-layout', 'how_a_hospital_organised_its'),
                             ('<p class="section-intro">' + copy_text('service-layout', 'the_glisan_akbari_project_shows') + '</p>')
                             +link(copy_value('service-layout', 'see_the_hospital_website_and'),site['HOSPITAL_PROJECT']['route']))
-        questions = [(row['question'], row['answer']) for row in s['faqs']]
+        questions = [(row['question'], row['answer'], *([(row['link_label'], row['link'])] if row.get('link') else []))
+                     for row in s['faqs']]
         answers = faq(questions, s.get('faq_title'))
         if consultation:
             final_cta = (

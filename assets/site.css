@@ -1,3 +1,12 @@
+/* Arial sized to Poppins' metrics, so text does not move when the web font arrives. */
+@font-face {
+  font-family: "Poppins fallback";
+  src: local("Arial"), local("Roboto"), local("Liberation Sans");
+  size-adjust: 112.16%;
+  ascent-override: 93.62%;
+  descent-override: 31.21%;
+  line-gap-override: 8.92%;
+}
 :root {
   --paper: #fcf8f2;
   --ink: #231c18;
@@ -9,7 +18,7 @@
   --line: #e6d8cc;
   --peach: #f8dfcf;
   --display: Georgia, "Times New Roman", serif;
-  --font: Poppins, Arial, sans-serif;
+  --font: Poppins, "Poppins fallback", Arial, sans-serif;
   --shadow: 0 16px 46px #3f27100b;
   --radius: 22px;
   --section-space: clamp(48px, 6.3vw, 96px);
@@ -533,6 +542,7 @@ button { cursor: pointer; }
 .faq summary::after { position: absolute; top: 15px; right: 3px; color: var(--orange-dark); content: "+"; }
 .faq details[open] summary::after { content: "−"; }
 .faq details p { padding: 0 13px 16px 2px; }
+.faq details .text-link { margin: 0 0 18px 2px; }
 
 .contact-section { background: var(--soft); }
 .contact-layout { grid-template-columns: minmax(0, .68fr) minmax(0, 1.28fr); }

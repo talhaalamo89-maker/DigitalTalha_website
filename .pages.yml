@@ -130,6 +130,86 @@ content:
           - {name: compare_google_ads_meta_ads, label: 'Compare Google Ads, Meta Ads, SEO and website design for small…', type: text, required: true}
           - {name: start_with_the_business_need, label: Start with the business need, type: string, required: true}
           - {name: which_service_fits_your_next, label: 'Which service fits your next step?', type: string, required: true}
+          - {name: clinics_heading, label: Clinics and hospitals · heading, type: string, required: true}
+          - {name: clinics_text, label: Clinics and hospitals · text, type: text, required: true}
+          - {name: clinics_link, label: Clinics and hospitals · link text, type: string, required: true}
+      - name: clinics
+        label: For clinics and hospitals
+        type: file
+        path: content/pages/clinics.json
+        format: json
+        operations: {rename: false, delete: false}
+        fields:
+          - {name: heading, label: 'Hero heading · first line', type: string, required: true}
+          - {name: heading_accent, label: 'Hero heading · highlighted line', type: string, required: true}
+          - {name: intro, label: 'Introduction', type: text, required: true}
+          - {name: cta, label: 'Button text', type: string, required: true}
+          - {name: proof_link, label: 'Hospital results link text', type: string, required: true}
+          - {name: hero_caption, label: 'Hero caption', type: string, required: true}
+          - {name: problem_label, label: 'Problem label', type: string, required: true}
+          - {name: problem_heading, label: 'Problem heading', type: string, required: true}
+          - {name: problem, label: 'Starting point · paragraphs', type: text, required: true, list: true}
+          - {name: work_label, label: 'Work label', type: string, required: true}
+          - {name: work_heading, label: 'Work heading', type: string, required: true}
+          - name: work
+            label: 'Service cards'
+            type: object
+            required: true
+            fields:
+              - {name: heading, label: Heading, type: string, required: true}
+              - {name: description, label: Description, type: text, required: true}
+              - {name: link_label, label: Link label, type: string}
+              - {name: link, label: Link, type: string}
+            list: true
+          - {name: fit_label, label: 'Fit label', type: string, required: true}
+          - {name: fit_heading, label: 'Fit heading', type: string, required: true}
+          - name: fit
+            label: 'Clinic and hospital cards'
+            type: object
+            required: true
+            fields:
+              - {name: heading, label: Heading, type: string, required: true}
+              - {name: description, label: Description, type: text, required: true}
+            list: true
+          - {name: proof_label, label: 'Proof label', type: string, required: true}
+          - {name: proof_heading, label: 'Proof heading', type: string, required: true}
+          - {name: proof_intro, label: 'Proof intro', type: text, required: true}
+          - {name: case_link, label: 'Case study link text', type: string, required: true}
+          - {name: rules_label, label: 'Rules label', type: string, required: true}
+          - {name: rules_heading, label: 'Rules heading', type: string, required: true}
+          - {name: rules_intro, label: 'Rules intro', type: text, required: true}
+          - {name: can_heading, label: 'Can heading', type: string, required: true}
+          - {name: can, label: 'What I help you publish · list', type: string, required: true, list: true}
+          - {name: wont_heading, label: 'Wont heading', type: string, required: true}
+          - {name: wont, label: 'What I won’t do · list', type: string, required: true, list: true}
+          - {name: rules_note, label: 'Rules note', type: text, required: true}
+          - {name: rules_source_label, label: 'Rules source label', type: string, required: true}
+          - {name: rules_source, label: 'Rules source', type: string, required: true}
+          - name: process_steps
+            label: 'Process steps'
+            type: object
+            required: true
+            fields:
+              - {name: heading, label: Heading, type: string, required: true}
+              - {name: description, label: Description, type: text, required: true}
+            list: true
+          - {name: cost_label, label: 'Cost label', type: string, required: true}
+          - {name: cost_heading, label: 'Cost heading', type: string, required: true}
+          - {name: cost_intro, label: 'Cost intro', type: text, required: true}
+          - {name: cost_points, label: 'Cost points', type: string, required: true, list: true}
+          - {name: cost_link_label, label: 'Cost link label', type: string, required: true}
+          - {name: cost_link, label: 'Pricing link address', type: string, required: true}
+          - {name: faq_title, label: 'Questions heading', type: string, required: true}
+          - name: faqs
+            label: 'Questions'
+            type: object
+            required: true
+            fields:
+              - {name: question, label: Question, type: string, required: true}
+              - {name: answer, label: Answer, type: text, required: true}
+            list: true
+          - {name: closing_heading, label: 'Closing heading', type: string, required: true}
+          - {name: closing, label: 'Closing', type: text, required: true}
       - name: projects
         label: Projects
         type: file
@@ -224,6 +304,7 @@ content:
         format: json
         operations: {rename: false, delete: false}
         fields:
+          - {name: for_clinics, label: 'For clinics & hospitals', type: string, required: true}
           - {name: google_ads_meta_ads_seo, label: 'Google Ads, Meta Ads, SEO and website design for small businesses.', type: string, required: true}
           - {name: instagram, label: Instagram ↗, type: string, required: true}
           - {name: linkedin, label: LinkedIn ↗, type: string, required: true}
@@ -615,6 +696,7 @@ content:
         format: json
         operations: {rename: false, delete: false}
         fields:
+          - {name: for_clinics, label: Clinics and hospitals page link, type: string, required: true}
           - {name: live_website, label: Live website, type: string, required: true}
           - {name: seo_ongoing, label: SEO ongoing, type: string, required: true}
           - {name: desktop_mobile, label: DESKTOP + MOBILE, type: string, required: true}
@@ -1061,6 +1143,25 @@ content:
           - {name: title, label: SEO title, type: string, required: true, description: Used with the DigitalTalha suffix when no custom title tag is set.}
           - {name: title_tag, label: Full title tag, type: string, description: Used as written when set.}
           - {name: area_served, label: Service city in structured data, type: string}
+          - name: description
+            label: Meta description
+            type: text
+            required: true
+            options:
+              minlength: 80
+              maxlength: 180
+          - {name: label, label: Breadcrumb label, type: string, required: true}
+          - {name: service, label: Service name in structured data, type: string, required: true}
+          - {name: image, label: Social sharing image, type: image}
+          - {name: image_alt, label: Social image alt text, type: string}
+      - name: seo-clinics
+        label: For clinics and hospitals
+        type: file
+        path: content/seo/clinics.json
+        format: json
+        operations: {rename: false, delete: false}
+        fields:
+          - {name: title, label: SEO title, type: string, required: true, description: Used with the DigitalTalha suffix when no custom title tag is set.}
           - name: description
             label: Meta description
             type: text

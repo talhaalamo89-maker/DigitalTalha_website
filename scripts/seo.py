@@ -185,7 +185,8 @@ def head(path, metadata, noindex=False, staging=False):
         preload = f'<link rel="preload" as="image" href="{PORTRAIT_SRC}" fetchpriority="high">'
     elif config.get('service'):
         # Service art is the LCP candidate even when the social card uses a different image.
-        preload = f'<link rel="preload" as="image" href="{e(SERVICE_IMAGES[path])}" fetchpriority="high">'
+        # Pages without service art open with their own SEO image.
+        preload = f'<link rel="preload" as="image" href="{e(SERVICE_IMAGES.get(path) or image)}" fetchpriority="high">'
     published = f'<meta property="article:published_time" content="{e(config['date_published'])}">' if article else ''
     if article and config.get('date_modified'):
         published += f'<meta property="article:modified_time" content="{e(config['date_modified'])}">'

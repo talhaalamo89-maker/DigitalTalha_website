@@ -1,0 +1,146 @@
+{
+  "heading": "Digital marketing for",
+  "heading_accent": "clinics and hospitals.",
+  "intro": "I’m Talha Alam. I build websites, SEO and ads that help patients find correct information about your clinic or hospital and contact you. You work directly with me, for a fixed fee.",
+  "cta": "Book a free consultation",
+  "proof_link": "See the hospital results",
+  "hero_caption": "The hospital website I built and look after for Glisan Akbari, Purnea.",
+  "problem_label": "The starting point",
+  "problem_heading": "Patients look you up before they call.",
+  "problem": [
+    "They want simple answers. Which doctors are available? What do you treat? What are the timings and fees? Where are you, and how do they book?",
+    "If your website is missing, slow or out of date, they can’t find those answers. Ads won’t fix that either, because the person who taps still needs a clear page and a quick reply.",
+    "So I look at the whole path, from the search or the ad to the page, the call and the WhatsApp chat, and fix the weakest part first."
+  ],
+  "work_label": "What I do",
+  "work_heading": "Website, Google and ads in one plan",
+  "work": [
+    {
+      "heading": "Website",
+      "description": "Clear pages for your departments, doctors, timings, fees and location, with call and WhatsApp buttons that are easy to use on a phone.",
+      "link_label": "Website design",
+      "link": "/website-creation/"
+    },
+    {
+      "heading": "SEO",
+      "description": "Pages built around what people search for, such as a treatment or a type of specialist in your city. I also check that Google can find and list them.",
+      "link_label": "SEO services",
+      "link": "/seo/"
+    },
+    {
+      "heading": "Google Ads",
+      "description": "Factual search ads for clinics and hospitals. I plan them around the service and the area you cover, because Google limits how health advertisers can target people.",
+      "link_label": "Google Ads management",
+      "link": "/google-ads/"
+    },
+    {
+      "heading": "Facebook and Instagram ads",
+      "description": "Ads for clinics and hospitals that share your services, timings or health information and open a WhatsApp chat or a form.",
+      "link_label": "Meta Ads management",
+      "link": "/meta-ads/"
+    },
+    {
+      "heading": "Health information",
+      "description": "Articles and service pages that explain conditions in plain language. A doctor on your side checks every medical page before it goes live."
+    },
+    {
+      "heading": "Enquiry tracking",
+      "description": "Google Analytics and tag setup that shows how many people tap to call, open WhatsApp or send a form, and which page or ad they came from."
+    }
+  ],
+  "fit_label": "Who it is for",
+  "fit_heading": "A different starting point for a clinic and a hospital",
+  "fit": [
+    {
+      "heading": "Clinics",
+      "description": "Start with a small website that gets the basics right: services, doctors, timings, fees, location and a WhatsApp button. Add SEO or a small ad budget once enquiries can be answered quickly."
+    },
+    {
+      "heading": "Hospitals",
+      "description": "Give each department and common treatment its own page, keep doctor details up to date and connect ads to the right page. Tracking shows which departments people ask about."
+    }
+  ],
+  "proof_label": "Real work",
+  "proof_heading": "What this looks like for a hospital",
+  "proof_intro": "Glisan Akbari Super Speciality Hospital in Purnea had no website. I built its first one, then set up Google Search and tracking around it. These numbers are from December 2026 and are shared with the hospital’s permission.",
+  "case_link": "Read the full case study",
+  "rules_label": "NMC rules",
+  "rules_heading": "Marketing that respects the medical advertising rules",
+  "rules_intro": "On 6 October 2026 the National Medical Commission (NMC) published new rules on advertising by doctors and hospitals. They cover websites, WhatsApp, search ads and social media, so I plan the work around them.",
+  "can_heading": "What I help you publish",
+  "can": [
+    "Correct, checkable facts: services, departments, equipment, fees, timings and contact details",
+    "Doctor details, including qualifications and registration number",
+    "Health education that a doctor has checked",
+    "Clear labels on any content made with AI"
+  ],
+  "wont_heading": "What I won’t do",
+  "wont": [
+    "Charge per patient, per lead or per referral",
+    "Write “best doctor”, “No. 1” or guaranteed results",
+    "Use before and after photos to promote treatment",
+    "Buy followers, likes or reviews"
+  ],
+  "rules_note": "The rules are stricter for individual doctors than for hospitals and medical institutions, so this service is for clinics and hospitals, in the name of the clinic or hospital. This is a plain summary, not legal advice. Please check with your state medical council or a legal adviser if you are unsure what applies to you.",
+  "rules_source_label": "Read the NMC notice (PDF)",
+  "rules_source": "https://nmc.org.in/whats-new/download/1874",
+  "process_steps": [
+    {
+      "heading": "Review",
+      "description": "I look at your website, Google results and any ads, and tell you what is missing or out of date."
+    },
+    {
+      "heading": "Plan",
+      "description": "We agree the pages, the budget and who on your side answers enquiries and checks medical content."
+    },
+    {
+      "heading": "Build and measure",
+      "description": "I do the work, you approve it before it goes live, and we review the enquiry numbers together."
+    }
+  ],
+  "cost_label": "Pricing",
+  "cost_heading": "A fixed fee, agreed before we start",
+  "cost_intro": "I quote a fixed project fee or a fixed monthly fee after I’ve seen what you need. Ad spend is paid separately to Google or Meta. These things change the price:",
+  "cost_points": [
+    "How many departments, treatments and doctors need their own page",
+    "Whether you need a new website or updates to the one you have",
+    "How much medical content has to be written and checked",
+    "Whether you want SEO, ads or both every month",
+    "How competitive your city and speciality are on Google"
+  ],
+  "cost_link_label": "See typical SEO prices in India",
+  "cost_link": "/blog/seo-cost-in-india/",
+  "faq_title": "Questions clinics and hospitals ask",
+  "faqs": [
+    {
+      "question": "Can clinics and hospitals advertise in India?",
+      "answer": "Yes, within limits. Hospitals and medical institutions can share factual information that can be checked, such as services, facilities, charges and contact details. Superlatives, guarantees and before and after photos are not allowed. The rules are stricter for individual doctors, who may not solicit patients or promote themselves."
+    },
+    {
+      "question": "Do you guarantee a number of patients?",
+      "answer": "No. Nobody can honestly promise that, and I don’t charge per patient or per lead. I can show you how many people visited, called, opened WhatsApp or sent a form, and what we should improve next."
+    },
+    {
+      "question": "Where should a new clinic start?",
+      "answer": "Start with correct information: a simple website, plus a Google Business Profile with the right address, timings and phone number. Then make sure someone replies to calls and WhatsApp quickly. Ads make sense after that."
+    },
+    {
+      "question": "How long does it take to see results?",
+      "answer": "Ads can bring enquiries soon after they are approved. SEO is slower and often takes several months, depending on your city, your speciality and your current website."
+    },
+    {
+      "question": "Do I need a new website?",
+      "answer": "Not always. If your current site loads well on a phone and can be edited, we can often improve it. I’ll suggest a new one only if the old one is holding you back."
+    },
+    {
+      "question": "Are you an agency?",
+      "answer": "No. I’m one person, and you talk to me directly about the website, SEO, ads and tracking. For very large projects that need a full team, an agency may suit you better."
+    },
+    {
+      "question": "Do you work with clinics outside your city?",
+      "answer": "Yes. I work online with clinics and hospitals across India. We can plan and review everything by phone, WhatsApp or video call."
+    }
+  ],
+  "closing_heading": "Tell me about your clinic or hospital.",
+  "closing": "Share your website if you have one, your main services and what you want to improve. I’ll review it personally and suggest a useful first step."
+}

@@ -123,7 +123,12 @@ def install(site):
     def services_page():
         hero='<section class="page-hero"><div class="wrap">'+breadcrumb('Services')+('<h1>' + copy_text('services-overview', 'digital_marketing') + '<br> <span class="accent">' + copy_text('services-overview', 'website_design_services') + '</span></h1><p>' + copy_text('services-overview', 'compare_google_ads_meta_ads') + '</p></div></section>')
         guide='<div class="scope-grid">'+''.join('<article><h3>'+e(s['name'])+'</h3><p>'+e(s['fit'])+'</p></article>' for s in services.values())+'</div>'
-        return hero+'<section class="section wrap">'+service_cards(2, prioritize_first=True)+'</section>'+section(copy_value('services-overview', 'start_with_the_business_need'),copy_text('services-overview', 'which_service_fits_your_next'),guide,'soft')+journey()
+        clinics = (
+            f'<section class="section-sm wrap"><h2>{copy_text("services-overview", "clinics_heading")}</h2>'
+            f'<p class="section-intro">{copy_text("services-overview", "clinics_text")}</p>'
+            f'{link(copy_value("services-overview", "clinics_link"), "/digital-marketing-for-clinics-hospitals/")}</section>'
+        )
+        return hero+'<section class="section wrap">'+service_cards(2, prioritize_first=True)+'</section>'+section(copy_value('services-overview', 'start_with_the_business_need'),copy_text('services-overview', 'which_service_fits_your_next'),guide,'soft')+clinics+journey()
 
     def service_page(key):
         s=services[key]
@@ -176,6 +181,65 @@ def install(site):
             return hero + intro + scope + receive + journey(s.get('process')) + proof + answers + related + final_cta
         return hero + intro + scope + proof + receive + journey() + answers + related
 
+    def clinics_page():
+        t = lambda field: copy_text('clinics', field)
+        c = lambda field: copy_value('clinics', field)
+        route = '/digital-marketing-for-clinics-hospitals/'
+        case = site['HOSPITAL_PROJECT']['route']
+
+        def article(row):
+            more = link(row['link_label'], row['link']) if row.get('link') else ''
+            return f'<article><h3>{e(row["heading"])}</h3><p>{e(row["description"])}</p>{more}</article>'
+
+        def checks(field):
+            return '<ul class="check-list">' + ''.join(f'<li>{e(item)}</li>' for item in c(field)) + '</ul>'
+
+        hero = (
+            f'<section class="page-hero"><div class="wrap">{site["seo_breadcrumb"](route, site["SEO"])}'
+            f'<div class="service-hero clinics-hero"><div><h1>{t("heading")} <span class="accent">{t("heading_accent")}</span></h1>'
+            f'<p>{t("intro")}</p><div class="button-row">{button(c("cta"), "/contact/", "btn-primary")}'
+            f'{link(c("proof_link"), "#results")}</div></div>'
+            f'<figure class="clinics-shot">{site["hospital_screenshot"]("desktop", True)}'
+            f'<figcaption>{t("hero_caption")}</figcaption></figure></div></div></section>'
+        )
+        problem = (
+            f'<section class="section wrap"><div class="narrative"><div>{eyebrow(c("problem_label"))}<h2>{t("problem_heading")}</h2></div>'
+            f'<div class="prose">{"".join(f"<p>{e(text)}</p>" for text in c("problem"))}</div></div></section>'
+        )
+        work = section(c('work_label'), t('work_heading'),
+                       f'<div class="scope-grid">{"".join(map(article, c("work")))}</div>', 'soft')
+        fit = section(c('fit_label'), t('fit_heading'),
+                      f'<div class="scope-grid clinics-pair">{"".join(map(article, c("fit")))}</div>')
+        # The case study keeps the full set; WhatsApp enquiries came partly from a free-camp ad.
+        facts = ''.join(
+            f'<article><p class="case-result-value">{e(row["value"])}</p><h3>{e(row["label"])}</h3>'
+            f'<p class="case-result-source">{e(row["source"])}</p></article>'
+            for row in site['HOSPITAL_PROJECT']['results'][:3]
+        )
+        proof = (
+            f'<section class="section soft" id="results"><div class="wrap"><div class="section-heading"><div>{eyebrow(c("proof_label"))}'
+            f'<h2>{t("proof_heading")}</h2></div></div><p class="section-intro">{t("proof_intro")}</p>'
+            f'<div class="case-result-grid clinics-results">{facts}</div><div class="button-row">{link(c("case_link"), case)}</div></div></section>'
+        )
+        source = (f'<a class="text-link" href="{e(c("rules_source"))}" target="_blank" rel="noopener noreferrer" '
+                  f'aria-label="{e(c("rules_source_label"))} (opens in a new tab)">{t("rules_source_label")} <span aria-hidden="true">↗</span></a>')
+        rules = section(c('rules_label'), t('rules_heading'),
+                        f'<p class="section-intro">{t("rules_intro")}</p><div class="scope-grid clinics-pair">'
+                        f'<article><h3>{t("can_heading")}</h3>{checks("can")}</article>'
+                        f'<article class="clinics-wont"><h3>{t("wont_heading")}</h3>{checks("wont")}</article></div>'
+                        f'<p class="scope-note">{t("rules_note")}</p><div class="button-row">{source}</div>')
+        cost = (
+            f'<section class="section wrap"><div class="scope-layout"><div>{eyebrow(c("cost_label"))}<h2>{t("cost_heading")}</h2>'
+            f'<p>{t("cost_intro")}</p></div><div>{checks("cost_points")}'
+            f'<div class="button-row">{link(c("cost_link_label"), c("cost_link"))}</div></div></div></section>'
+        )
+        closing = (
+            f'<section class="section wrap"><div class="case-cta"><div><h2>{t("closing_heading")}</h2><p>{t("closing")}</p></div>'
+            f'<div class="case-cta-actions">{button(c("cta"), "/contact/", "btn-primary")}</div></div></section>'
+        )
+        questions = [(row['question'], row['answer']) for row in c('faqs')]
+        return hero + problem + work + fit + proof + rules + journey(c('process_steps')) + cost + faq(questions, c('faq_title')) + closing
+
     def about():
         hero='<section class="page-hero"><div class="wrap">'+breadcrumb('About')+'<div class="page-hero-grid"><div>'+eyebrow(copy_value('about', 'talha_alam_digitaltalha'))+('<h1>' + copy_text('about', 'about_talha_alam') + '<br> <span class="accent">' + copy_text('about', 'your_digital_marketer') + '</span></h1><p>' + copy_text('about', 'i_m_talha_a_freelance') + '</p><p>' + copy_text('about', 'paid_advertising_is_my_main') + '</p><div class="button-row">')+button(copy_value('about', 'explore_my_work'),'/projects/','btn-primary')+'</div></div>'+portrait('/about/')+'</div></div></section>'
         story=[(row['heading'], row['description']) for row in copy_value('about', 'story')]
@@ -197,4 +261,4 @@ def install(site):
         listing=('<section class="section wrap"><div class="project-tools"><label class="search-box"><span aria-hidden="true">⌕</span><input type="search" placeholder="' + attribute('projects', 'search_projects_or_topics') + '" aria-label="Search projects" data-project-search></label><span class="label">' + copy_text('projects', 'websites_campaigns_research') + '</span></div><p class="search-result" data-search-result role="status">2 projects found</p><div class="project-list">')+site['hospital_card'](2)+project_card(2)+'</div></section>'
         return hero+listing
 
-    site.update(home=home,services=services_page,service=lambda path,name:service_page('search' if name=='Google Ads' else 'social'),website_creation=lambda:service_page('website'),seo_service=lambda:service_page('seo'),about=about,contact=contact,projects=projects,service_cards=service_cards,project_card=project_card)
+    site.update(home=home,services=services_page,service=lambda path,name:service_page('search' if name=='Google Ads' else 'social'),website_creation=lambda:service_page('website'),seo_service=lambda:service_page('seo'),clinics_page=clinics_page,about=about,contact=contact,projects=projects,service_cards=service_cards,project_card=project_card)

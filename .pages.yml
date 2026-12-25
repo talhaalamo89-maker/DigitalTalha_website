@@ -183,6 +183,8 @@ content:
           - {name: wont_heading, label: 'Wont heading', type: string, required: true}
           - {name: wont, label: 'What I won’t do · list', type: string, required: true, list: true}
           - {name: rules_note, label: 'Rules note', type: text, required: true}
+          - {name: rules_article_label, label: 'Rules article link text', type: string, required: true}
+          - {name: rules_article_link, label: 'Rules article address', type: string, required: true}
           - {name: rules_source_label, label: 'Rules source label', type: string, required: true}
           - {name: rules_source, label: 'Rules source', type: string, required: true}
           - name: process_steps

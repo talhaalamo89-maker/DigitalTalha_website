@@ -227,7 +227,7 @@ def install(site):
                         f'<p class="section-intro">{t("rules_intro")}</p><div class="scope-grid clinics-pair">'
                         f'<article><h3>{t("can_heading")}</h3>{checks("can")}</article>'
                         f'<article class="clinics-wont"><h3>{t("wont_heading")}</h3>{checks("wont")}</article></div>'
-                        f'<p class="scope-note">{t("rules_note")}</p><div class="button-row">{source}</div>')
+                        f'<p class="scope-note">{t("rules_note")}</p><div class="button-row">{link(c("rules_article_label"), c("rules_article_link"))}{source}</div>')
         cost = (
             f'<section class="section wrap"><div class="scope-layout"><div>{eyebrow(c("cost_label"))}<h2>{t("cost_heading")}</h2>'
             f'<p>{t("cost_intro")}</p></div><div>{checks("cost_points")}'

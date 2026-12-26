@@ -228,6 +228,81 @@ content:
             list: true
           - {name: closing_heading, label: 'Closing heading', type: string, required: true}
           - {name: closing, label: 'Closing', type: text, required: true}
+      - name: clinic-website
+        label: Clinic website offer
+        type: file
+        path: content/pages/clinic-website.json
+        format: json
+        operations: {rename: false, delete: false}
+        fields:
+          - {name: heading, label: 'Hero heading · first line', type: string, required: true}
+          - {name: heading_accent, label: 'Hero heading · highlighted line', type: string, required: true}
+          - {name: intro, label: 'Introduction', type: text, required: true}
+          - {name: cta, label: 'Button text', type: string, required: true}
+          - {name: details_link, label: 'Link to what is included', type: string, required: true}
+          - {name: example_label, label: 'Example rates · label', type: string, required: true}
+          - {name: example_heading, label: 'Example rates · heading', type: string, required: true}
+          - {name: example_updated, label: 'Example rates · updated line', type: string, required: true}
+          - name: example_rates
+            label: 'Example rates · rows'
+            type: object
+            required: true
+            fields:
+              - {name: english, label: English, type: string, required: true}
+              - {name: hindi, label: Hindi, type: string, required: true}
+              - {name: local, label: Marathi, type: string, required: true}
+              - {name: price, label: Price, type: string, required: true}
+            list: true
+          - {name: example_caption, label: 'Example rates · caption', type: string, required: true}
+          - {name: price_label, label: 'Price label', type: string, required: true}
+          - {name: price, label: 'Price', type: string, required: true}
+          - {name: price_unit, label: 'Price · one time or monthly', type: string, required: true}
+          - {name: price_note, label: 'Price note', type: string, required: true}
+          - {name: price_points, label: 'Payment and delivery · list', type: string, required: true, list: true}
+          - {name: included_heading, label: 'Included heading', type: string, required: true}
+          - name: included
+            label: 'Included cards'
+            type: object
+            required: true
+            fields:
+              - {name: heading, label: Heading, type: string, required: true}
+              - {name: description, label: Description, type: text, required: true}
+            list: true
+          - {name: care_heading, label: 'Monthly updates · heading', type: string, required: true}
+          - {name: care, label: 'Monthly updates · text', type: text, required: true}
+          - {name: extra_heading, label: 'Costs extra · heading', type: string, required: true}
+          - {name: extra, label: 'Costs extra · list', type: string, required: true, list: true}
+          - {name: law_label, label: 'Maharashtra bill · label', type: string, required: true}
+          - {name: law_heading, label: 'Maharashtra bill · heading', type: string, required: true}
+          - {name: law, label: 'Maharashtra bill · paragraphs', type: text, required: true, list: true}
+          - {name: law_note, label: 'Maharashtra bill · note', type: text, required: true}
+          - {name: law_source_label, label: 'Maharashtra bill · source link text', type: string, required: true}
+          - {name: law_source, label: 'Maharashtra bill · source address', type: string, required: true}
+          - {name: proof_label, label: 'Hospital example · label', type: string, required: true}
+          - {name: proof_heading, label: 'Hospital example · heading', type: string, required: true}
+          - {name: proof, label: 'Hospital example · text', type: text, required: true}
+          - {name: proof_link, label: 'Hospital example · link text', type: string, required: true}
+          - name: steps
+            label: 'Process steps'
+            type: object
+            required: true
+            fields:
+              - {name: heading, label: Heading, type: string, required: true}
+              - {name: description, label: Description, type: text, required: true}
+            list: true
+          - {name: faq_title, label: 'Questions heading', type: string, required: true}
+          - name: faqs
+            label: 'Questions'
+            type: object
+            required: true
+            fields:
+              - {name: question, label: Question, type: string, required: true}
+              - {name: answer, label: Answer, type: text, required: true}
+              - {name: link_label, label: Link label, type: string}
+              - {name: link, label: Link, type: string}
+            list: true
+          - {name: closing_heading, label: 'Closing heading', type: string, required: true}
+          - {name: closing, label: 'Closing', type: text, required: true}
       - name: projects
         label: Projects
         type: file
@@ -1189,5 +1264,24 @@ content:
               maxlength: 180
           - {name: label, label: Breadcrumb label, type: string, required: true}
           - {name: service, label: Service name in structured data, type: string, required: true}
+          - {name: image, label: Social sharing image, type: image}
+          - {name: image_alt, label: Social image alt text, type: string}
+      - name: seo-clinic-website
+        label: Clinic website offer
+        type: file
+        path: content/seo/clinic-website.json
+        format: json
+        operations: {rename: false, delete: false}
+        fields:
+          - {name: title, label: SEO title, type: string, required: true, description: Used with the DigitalTalha suffix when no custom title tag is set.}
+          - name: description
+            label: Meta description
+            type: text
+            required: true
+            options:
+              minlength: 80
+              maxlength: 180
+          - {name: label, label: Breadcrumb label, type: string, required: true}
+          - {name: noindex, label: Keep this page out of Google, type: boolean}
           - {name: image, label: Social sharing image, type: image}
           - {name: image_alt, label: Social image alt text, type: string}

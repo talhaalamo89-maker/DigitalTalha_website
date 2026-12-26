@@ -273,6 +273,65 @@ def install(site):
         questions = [(row['question'], row['answer']) for row in c('faqs')]
         return hero + problem + work + fit + proof + rules + journey(c('process_steps')) + cost + faq(questions, c('faq_title')) + closing
 
+    def clinic_website_page():
+        t = lambda field: copy_text('clinic-website', field)
+        c = lambda field: copy_value('clinic-website', field)
+        route = '/clinic-website/'
+
+        def checks(field):
+            return '<ul class="check-list">' + ''.join(f'<li>{e(item)}</li>' for item in c(field)) + '</ul>'
+
+        rates = ''.join(
+            f'<tr><th scope="row">{e(row["english"])}<span lang="hi">{e(row["hindi"])}</span>'
+            f'<span lang="mr">{e(row["local"])}</span></th><td>{e(row["price"])}</td></tr>'
+            for row in c('example_rates')
+        )
+        example = (
+            f'<figure class="rates-example"><div class="rates-sheet"><p class="label">{t("example_label")}</p>'
+            f'<table><caption>{t("example_heading")}</caption><tbody>{rates}</tbody></table>'
+            f'<p class="rates-updated">{t("example_updated")}</p></div>'
+            f'<figcaption>{t("example_caption")}</figcaption></figure>'
+        )
+        hero = (
+            f'<section class="page-hero"><div class="wrap">{site["seo_breadcrumb"](route, site["SEO"])}'
+            f'<div class="service-hero offer-hero"><div><h1>{t("heading")} <span class="accent">{t("heading_accent")}</span></h1>'
+            f'<p>{t("intro")}</p><div class="button-row">{button(c("cta"), "/contact/", "btn-primary")}'
+            f'{link(c("details_link"), "#included")}</div></div>{example}</div></div></section>'
+        )
+        included = ''.join(f'<article><h3>{e(row["heading"])}</h3><p>{e(row["description"])}</p></article>'
+                           for row in c('included'))
+        scope = (
+            f'<section class="section soft" id="included"><div class="wrap"><div class="section-heading"><h2>{t("included_heading")}</h2></div>'
+            f'<div class="scope-grid">{included}</div></div></section>'
+        )
+        price = (
+            f'<section class="section wrap" id="price"><div class="scope-layout"><div>{eyebrow(c("price_label"))}'
+            f'<h2 class="offer-price">{t("price")} <span>{t("price_unit")}</span></h2><p>{t("price_note")}</p>{checks("price_points")}'
+            f'<div class="button-row">{button(c("cta"), "/contact/", "btn-primary")}</div></div>'
+            f'<div class="offer-extras"><div><h3>{t("care_heading")}</h3><p>{t("care")}</p></div>'
+            f'<div><h3>{t("extra_heading")}</h3>{checks("extra")}</div></div></div></section>'
+        )
+        source = (f'<a class="text-link" href="{e(c("law_source"))}" target="_blank" rel="noopener noreferrer" '
+                  f'aria-label="{e(c("law_source_label"))} (opens in a new tab)">{t("law_source_label")} <span aria-hidden="true">↗</span></a>')
+        law = (
+            f'<section class="section wrap"><div class="narrative"><div>{eyebrow(c("law_label"))}<h2>{t("law_heading")}</h2></div>'
+            f'<div class="prose">{"".join(f"<p>{e(text)}</p>" for text in c("law"))}'
+            f'<p class="scope-note">{t("law_note")}</p>{source}</div></div></section>'
+        )
+        proof = (
+            f'<section class="section soft"><div class="wrap case-detail"><div>{eyebrow(c("proof_label"))}<h2>{t("proof_heading")}</h2>'
+            f'<p>{t("proof")}</p>{link(c("proof_link"), site["HOSPITAL_PROJECT"]["route"])}</div>'
+            f'<figure class="clinics-shot">{site["hospital_screenshot"]("desktop")}</figure></div></section>'
+        )
+        closing = (
+            f'<section class="section wrap"><div class="case-cta"><div><h2>{t("closing_heading")}</h2><p>{t("closing")}</p></div>'
+            f'<div class="case-cta-actions">{button(c("cta"), "/contact/", "btn-primary")}</div></div></section>'
+        )
+        questions = [(row['question'], row['answer'], *([(row['link_label'], row['link'])] if row.get('link') else []))
+                     for row in c('faqs')]
+        return (hero + scope + price + proof + law + journey(c('steps'))
+                + faq(questions, c('faq_title')) + closing)
+
     def about():
         hero='<section class="page-hero"><div class="wrap">'+breadcrumb('About')+'<div class="page-hero-grid"><div>'+eyebrow(copy_value('about', 'talha_alam_digitaltalha'))+('<h1>' + copy_text('about', 'about_talha_alam') + '<br> <span class="accent">' + copy_text('about', 'your_digital_marketer') + '</span></h1><p>' + copy_text('about', 'i_m_talha_a_freelance') + '</p><p>' + copy_text('about', 'paid_advertising_is_my_main') + '</p><div class="button-row">')+button(copy_value('about', 'explore_my_work'),'/projects/','btn-primary')+'</div></div>'+portrait('/about/')+'</div></div></section>'
         story=[(row['heading'], row['description']) for row in copy_value('about', 'story')]
@@ -294,4 +353,4 @@ def install(site):
         listing=('<section class="section wrap"><div class="project-tools"><label class="search-box"><span aria-hidden="true">⌕</span><input type="search" placeholder="' + attribute('projects', 'search_projects_or_topics') + '" aria-label="Search projects" data-project-search></label><span class="label">' + copy_text('projects', 'websites_campaigns_research') + '</span></div><p class="search-result" data-search-result role="status">2 projects found</p><div class="project-list">')+site['hospital_card'](2)+project_card(2)+'</div></section>'
         return hero+listing
 
-    site.update(home=home,services=services_page,service=lambda path,name:service_page('search' if name=='Google Ads' else 'social'),website_creation=lambda:service_page('website'),seo_service=lambda:service_page('seo'),clinics_page=clinics_page,about=about,contact=contact,projects=projects,service_cards=service_cards,project_card=project_card)
+    site.update(home=home,services=services_page,service=lambda path,name:service_page('search' if name=='Google Ads' else 'social'),website_creation=lambda:service_page('website'),seo_service=lambda:service_page('seo'),clinics_page=clinics_page,clinic_website_page=clinic_website_page,about=about,contact=contact,projects=projects,service_cards=service_cards,project_card=project_card)

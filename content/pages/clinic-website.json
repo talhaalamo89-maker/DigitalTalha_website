@@ -1,0 +1,141 @@
+{
+  "heading": "A clinic website for",
+  "heading_accent": "₹7,999, one time.",
+  "intro": "Your services, doctors, timings and rates on a simple website that works well on a phone. I’m Talha Alam. I build it myself, you approve it, and the price is agreed before we start.",
+  "cta": "Ask for this website",
+  "details_link": "See what’s included",
+  "example_label": "Example rates page",
+  "example_heading": "Consultation and test rates",
+  "example_updated": "Rates updated: 1 January 2027",
+  "example_rates": [
+    {
+      "english": "Consultation",
+      "hindi": "परामर्श शुल्क",
+      "local": "सल्ला शुल्क",
+      "price": "₹500"
+    },
+    {
+      "english": "Follow-up within 7 days",
+      "hindi": "7 दिन में दोबारा परामर्श",
+      "local": "7 दिवसांत फेरतपासणी",
+      "price": "₹200"
+    },
+    {
+      "english": "ECG",
+      "hindi": "ईसीजी",
+      "local": "ईसीजी",
+      "price": "₹300"
+    },
+    {
+      "english": "Blood sugar test",
+      "hindi": "ब्लड शुगर जाँच",
+      "local": "रक्तातील साखर तपासणी",
+      "price": "₹100"
+    }
+  ],
+  "example_caption": "Sample layout in English, Hindi and Marathi. The clinic and the prices are made up.",
+  "price_label": "The price",
+  "price": "₹7,999",
+  "price_unit": "one time",
+  "price_note": "Introductory price for the first three clinics.",
+  "price_points": [
+    "Half to start, half before the website goes live",
+    "Ready in about 10 days once I have your details",
+    "Domain included for the first year, up to ₹1,500",
+    "The domain is registered in your clinic’s name"
+  ],
+  "included_heading": "What’s included",
+  "included": [
+    {
+      "heading": "Up to five pages",
+      "description": "Home, services, doctors, rates and contact. Each page answers one question a patient has before visiting."
+    },
+    {
+      "heading": "Rates in your languages",
+      "description": "Your rates in English, Hindi and your local language. You send or approve the wording, so the translation is one you trust."
+    },
+    {
+      "heading": "Doctor details",
+      "description": "Names, qualifications, registration numbers and timings, exactly as you give them to me."
+    },
+    {
+      "heading": "Easy to contact",
+      "description": "Call and WhatsApp buttons that work with one tap, plus your address and a map link."
+    },
+    {
+      "heading": "Set up for Google",
+      "description": "Clear page titles and a sitemap submitted to Google. I can’t promise a ranking, and nobody honestly can."
+    },
+    {
+      "heading": "A simple privacy notice",
+      "description": "Plain wording that tells visitors what details the website collects and why."
+    }
+  ],
+  "care_heading": "Keep it up to date for ₹999 a month",
+  "care": "This is optional. Send me new rates, timings or doctor details and I’ll update the website. You can stop at any month end. New pages are quoted separately.",
+  "extra_heading": "What costs extra",
+  "extra": [
+    "Domain renewal from the second year, at the actual cost",
+    "More than five pages, or online booking and payments",
+    "Photography, logo design and written medical articles",
+    "SEO, Google Ads and Meta Ads"
+  ],
+  "law_label": "Maharashtra clinics",
+  "law_heading": "The new bill on showing clinic rates",
+  "law": [
+    "In December 2026 both Houses in Maharashtra passed the Clinical Establishments Bill. Once it is in force, clinics must display their rates in Marathi, Hindi and English, and publish them on their website.",
+    "It was not in force when this page was written on 26 December 2026. The committee report speaks of clinics that have their own website, so a clinic without one may not have to build one. The final rules should make this clear."
+  ],
+  "law_note": "A website with a rates page helps you get ready, but please don’t buy one only because of this bill. This is a plain summary, not legal advice.",
+  "law_source_label": "Read a summary of the bill",
+  "law_source": "https://www.doctorlawyer.in/watch/maharashtra-clinical-establishments-bill-passed-assembly-clinics-registration-rate-list",
+  "proof_label": "Real work",
+  "proof_heading": "I built this hospital’s first website",
+  "proof": "Glisan Akbari Super Speciality Hospital in Purnea had no website. I planned and built it, connected it to Google and still look after it. A clinic website is much smaller, but I plan and check it the same way.",
+  "proof_link": "See the hospital project",
+  "steps": [
+    {
+      "heading": "Send your details",
+      "description": "Tell me about your clinic. I’ll confirm that this package fits and send a short list of what I need."
+    },
+    {
+      "heading": "Approve the design",
+      "description": "After the first half is paid, I build the website and share a private link. You check every rate, name and timing."
+    },
+    {
+      "heading": "Go live",
+      "description": "After your approval and the second half, I publish the website and show you how to ask for changes."
+    }
+  ],
+  "faq_title": "Questions clinics ask",
+  "faqs": [
+    {
+      "question": "Is the ₹7,999 price final?",
+      "answer": "Yes, for everything listed on this page. If you need more, I’ll give you a separate price before doing the work."
+    },
+    {
+      "question": "What if I change my mind?",
+      "answer": "If I haven’t started the work, I’ll return your first payment in full. Once the work has started, the first payment covers the work done. You never owe the second half for a website you haven’t approved."
+    },
+    {
+      "question": "Will this website bring more patients?",
+      "answer": "I can’t promise that. It gives patients correct information and an easy way to contact you. I charge a fixed fee, never per patient or per enquiry."
+    },
+    {
+      "question": "Is this for individual doctors too?",
+      "answer": "This package is for clinics and hospitals, in the name of the clinic or hospital. India’s medical advertising rules are stricter for individual doctors.",
+      "link_label": "Can doctors advertise in India?",
+      "link": "/blog/can-doctors-advertise-in-india/"
+    },
+    {
+      "question": "We already have a website. Can you add a rates page?",
+      "answer": "Often, yes. Send me the address and I’ll check it. If a rates page is all you need, I’ll quote for that instead of a new website."
+    },
+    {
+      "question": "Do you work with clinics in other cities?",
+      "answer": "Yes. I work online with clinics across India, by phone, WhatsApp and video call."
+    }
+  ],
+  "closing_heading": "Tell me about your clinic.",
+  "closing": "Share your clinic’s name, city and current website if you have one. I’ll reply personally and tell you if this package is right for you."
+}

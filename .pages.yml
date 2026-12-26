@@ -75,6 +75,7 @@ content:
                 list: true
                 fields:
                   - {name: quote, label: Their words · two or three lines, type: text, required: true}
+                  - {name: rating, label: Stars from 1 to 5 · optional · only the rating the client gave, type: number, options: {min: 1, max: 5}}
                   - {name: name, label: Client name, type: string, required: true}
                   - {name: role, label: Role and business, type: string, required: true}
                   - {name: photo, label: Photo · optional · portrait shape · under 100 KB, type: image}

@@ -290,6 +290,9 @@ button { cursor: pointer; }
   text-indent: -.42em;
   white-space: pre-line;
 }
+.review-stars { display: flex; gap: 3px; margin-bottom: 9px; }
+.review-stars svg { width: 19px; height: 19px; fill: var(--orange); }
+.review-stars .is-empty { fill: var(--line); }
 .review figcaption { line-height: 1.45; }
 .review figcaption strong { display: block; font-size: .95rem; font-weight: 600; }
 .review figcaption span { display: block; color: var(--muted); font-size: .85rem; }
@@ -298,6 +301,8 @@ button { cursor: pointer; }
 .reviews-single .review-photo { width: clamp(150px, 20vw, 236px); }
 .reviews-single blockquote p { max-width: 25em; font-size: clamp(1.4rem, 2.7vw, 2.1rem); line-height: 1.35; letter-spacing: -.015em; }
 @media (min-width: 721px) {
+  .reviews-single .review-stars { gap: 5px; margin-bottom: 14px; }
+  .reviews-single .review-stars svg { width: 26px; height: 26px; }
   .reviews-single .review:has(.review-photo) { grid-template-rows: 1fr auto auto 1fr; }
   .reviews-single .review-photo ~ blockquote { grid-row: 2; }
   .reviews-single .review-photo ~ figcaption { grid-row: 3; }

@@ -73,6 +73,39 @@ def install(site):
         return (f'<div class="hero-proof"><p class="label">{e(proof["label"])}</p><ul>{stats}</ul>'
                 f'{link(proof["link_label"], site["HOSPITAL_PROJECT"]["route"])}</div>')
 
+    def stars(rating):
+        # The client chooses the rating; without one, the review shows no stars.
+        if rating in (None, ''):
+            return ''
+        rating = int(rating)
+        if not 1 <= rating <= 5:
+            raise ValueError(f'A review rating must be from 1 to 5: {rating}')
+        star = ('<svg viewBox="0 0 24 24"{}><path d="M12 1.8l3.1 6.5 7.1.9-5.2 4.9 1.3 7.1L12 17.7l-6.3 3.5 '
+                '1.3-7.1L1.8 9.2l7.1-.9z"/></svg>')
+        icons = star.format('') * rating + star.format(' class="is-empty"') * (5 - rating)
+        return f'<div class="review-stars" role="img" aria-label="Rated {rating} out of 5">{icons}</div>'
+
+    def reviews():
+        # Client reviews are added in Pages CMS; the section stays off the page until there is one.
+        content = copy_value('home', 'reviews')
+        items = content.get('items') or []
+        if not items:
+            return ''
+        cards = []
+        for row in items:
+            photo = ''
+            if row.get('photo'):
+                path, width, height, _ = asset_info(row['photo'])
+                photo = (f'<img class="review-photo" src="{path}" width="{width}" height="{height}" '
+                         f'alt="{e(row["name"])}" loading="lazy" decoding="async">')
+            cards.append(
+                f'<figure class="review">{photo}<blockquote>{stars(row.get("rating"))}<p>“{e(row["quote"].strip())}”</p></blockquote>'
+                f'<figcaption><strong>{e(row["name"])}</strong><span>{e(row["role"])}</span></figcaption></figure>'
+            )
+        layout = 'reviews' if len(cards) > 1 else 'reviews reviews-single'
+        return ('<section class="section wrap home-reviews" id="reviews"><div class="section-heading">'
+                f'<h2>{e(content["heading"])}</h2></div><div class="{layout}">{"".join(cards)}</div></section>')
+
     def closing_cta():
         cta = copy_value('home', 'closing_cta')
         return ('<section class="section-sm wrap"><div class="case-cta home-cta"><div>'
@@ -117,7 +150,7 @@ def install(site):
             f'{link(copy_value("home", "get_to_know_me"), "/about/")}</div></div></section>'
         )
         questions = [(row['question'], row['answer']) for row in copy_value('home', 'questions')]
-        return (hero + work + cards + about + journey() + faq(questions, copy_value('home', 'faq_heading'))
+        return (hero + work + reviews() + cards + about + journey() + faq(questions, copy_value('home', 'faq_heading'))
                 + closing_cta())
 
     def services_page():

@@ -59,6 +59,10 @@
     ],
     "link_label": "See the hospital case study"
   },
+  "reviews": {
+    "heading": "What clients say",
+    "items": []
+  },
   "closing_cta": {
     "heading": "Want more enquiries from your website?",
     "description": "Tell me about your business and what you want more of. I’ll review it personally and suggest a useful first step, with no obligation.",

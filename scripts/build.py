@@ -351,6 +351,7 @@ def build():
     page('/meta-ads/','Meta Ads Services',service('/meta-ads/','Meta Ads'))
     page('/seo/','SEO Services for Small Businesses',seo_service())
     page('/digital-marketing-for-clinics-hospitals/','Digital marketing for clinics and hospitals',clinics_page())
+    page('/clinic-website/','Clinic website',clinic_website_page())
     page('/projects/', 'Projects and Practical Works', projects())
     page(posts.BLOG_PATH, 'Blog', posts.listing(POSTS, seo_breadcrumb(posts.BLOG_PATH, SEO)))
     page(HOSPITAL_PROJECT['route'],'Glisan Akbari Hospital Website Project',hospital_project())

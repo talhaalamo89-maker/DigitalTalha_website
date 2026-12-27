@@ -1,0 +1,203 @@
+{
+  "heading": "I build websites for clinics,",
+  "heading_accent": "at a fixed price.",
+  "intro": "I’m Talha Alam, the digital marketer behind DigitalTalha. If you run a clinic, I’ll design, build and launch your website for ₹7,999. You send the details and approve it, and I do the rest.",
+  "cta": "Ask for a free 15-minute call",
+  "details_link": "See what you get",
+  "hero_proof_link": "See my past work",
+  "seller_role": "Digital marketer, DigitalTalha",
+  "package_label": "Website package for clinic owners",
+  "package_points": [
+    "Up to five pages",
+    "Two rounds of changes before launch",
+    "Domain and hosting for the first year",
+    "Ready in about 10 days"
+  ],
+  "call_label": "Before you pay anything",
+  "call_heading": "Get a free check of your clinic on Google",
+  "call_text": "Send me your clinic’s name and city. I’ll look it up the way a patient would, then go through what I found with you on a 15-minute call.",
+  "call_points": [
+    "What patients see when they search for your clinic’s name",
+    "Wrong or missing timings, phone number or address",
+    "Whether a new website would help you, or a smaller fix is enough"
+  ],
+  "call_note": "There’s no payment and no obligation. What I find is yours to use, even if you don’t hire me.",
+  "price": "₹7,999",
+  "price_unit": "one time",
+  "included_heading": "What I’ll build for you",
+  "included": [
+    {
+      "heading": "Up to five pages",
+      "description": "Home, services, doctors, rates and contact. Each page answers one question a patient has before visiting."
+    },
+    {
+      "heading": "Rates in your languages",
+      "description": "Your rates in English, Hindi and your local language. You send or approve the wording, so the translation is one you trust."
+    },
+    {
+      "heading": "Doctor details",
+      "description": "Names, qualifications, registration numbers and timings, exactly as you give them to me."
+    },
+    {
+      "heading": "Easy to contact",
+      "description": "Call and WhatsApp buttons that work with one tap, plus your address and a map link."
+    },
+    {
+      "heading": "Set up for Google",
+      "description": "Clear page titles and a sitemap submitted to Google. I can’t promise a ranking, and nobody honestly can."
+    },
+    {
+      "heading": "A simple privacy notice",
+      "description": "Plain wording that tells visitors what details the website collects and why."
+    }
+  ],
+  "example_section_label": "See a sample",
+  "example_section_heading": "One of the pages you’ll get",
+  "example_section_text": "This is how the rates page on your clinic’s website could look. I set up the layout, and you give me your services, prices and wording.",
+  "example_bar": "Sample of a clinic website I would build",
+  "example_label": "Your clinic’s name",
+  "example_heading": "Consultation and test rates",
+  "example_rates": [
+    {
+      "english": "Consultation",
+      "hindi": "परामर्श शुल्क",
+      "local": "सल्ला शुल्क",
+      "price": "₹500"
+    },
+    {
+      "english": "Follow-up within 7 days",
+      "hindi": "7 दिन में दोबारा परामर्श",
+      "local": "7 दिवसांत फेरतपासणी",
+      "price": "₹200"
+    },
+    {
+      "english": "ECG",
+      "hindi": "ईसीजी",
+      "local": "ईसीजी",
+      "price": "₹300"
+    },
+    {
+      "english": "Blood sugar test",
+      "hindi": "ब्लड शुगर जाँच",
+      "local": "रक्तातील साखर तपासणी",
+      "price": "₹100"
+    }
+  ],
+  "example_updated": "Rates updated: 1 January 2027",
+  "example_caption": "Made-up services and prices, shown in English, Hindi and Marathi.",
+  "price_label": "What you pay",
+  "price_note": "Launch price, only for the first three clinics",
+  "price_reason": "Once three clinics have taken it, I’ll remove this price from the page.",
+  "price_points": [
+    "Up to five pages and two rounds of changes before launch",
+    "Domain (up to ₹1,500) and hosting included for the first year",
+    "The domain is registered in your clinic’s name",
+    "Half to start, half after you approve the website",
+    "Full refund if I haven’t started the work",
+    "Ready in about 10 days once I have your details"
+  ],
+  "care_heading": "Optional updates for ₹999 a month",
+  "care": "Up to two small changes a month, such as a new rate, timing or doctor’s details. You can stop at any month end. New pages are quoted separately.",
+  "extra_heading": "What costs extra",
+  "extra": [
+    "Domain and hosting from the second year, at the actual cost",
+    "More than five pages, or a third round of changes",
+    "Online booking or online payments",
+    "Photography, logo design and written medical articles"
+  ],
+  "services_heading": "Ads and SEO are separate",
+  "services": "The ₹7,999 is only for making the website. You don’t have to buy anything else, and I’ll always give you a separate price before any other work starts.",
+  "proof_label": "My past work",
+  "proof_heading": "A website I built for a hospital client",
+  "proof": "Glisan Akbari Super Speciality Hospital in Purnea is my client. It had no website before, so I planned and built one, connected it to Google and still look after it.",
+  "proof_stats": [
+    {
+      "value": "46",
+      "label": "pages I built for the hospital"
+    },
+    {
+      "value": "53 of 54",
+      "label": "pages of the website listed on Google"
+    },
+    {
+      "value": "99/100",
+      "label": "mobile speed score for its homepage"
+    }
+  ],
+  "proof_date": "Checked on 18 December 2026. A clinic website is smaller, and I can’t promise the same numbers.",
+  "proof_link": "See the hospital project",
+  "proof_caption": "The hospital’s website, built by DigitalTalha.",
+  "steps": [
+    {
+      "heading": "Talk for 15 minutes",
+      "description": "I check your clinic on Google first, then we talk. If this package fits, I send a short list of what I need."
+    },
+    {
+      "heading": "Approve the design",
+      "description": "After the first half is paid, I build the website and share a private link. You check every rate, name and timing, and get two rounds of changes."
+    },
+    {
+      "heading": "Go live",
+      "description": "After your approval and the second half, I publish the website and show you how to ask for changes."
+    }
+  ],
+  "next_label": "After your website is live",
+  "next_heading": "What I can help with next",
+  "next_intro": "A website gives patients correct information. These services help more people find it. They’re optional and priced separately.",
+  "next_services": [
+    {
+      "heading": "SEO",
+      "when": "When you can wait a few months",
+      "description": "I improve your pages for what people search on Google, such as a treatment or a type of clinic in your area. It’s slow to build, but you don’t pay for each click."
+    },
+    {
+      "heading": "Google Ads",
+      "when": "When you want to be seen sooner",
+      "description": "Your clinic can appear when someone nearby searches for a service you offer. You pay Google directly for the clicks and pay me a fixed fee to run the ads."
+    },
+    {
+      "heading": "Facebook and Instagram ads",
+      "when": "When people don’t know your clinic yet",
+      "description": "Ads that share your services, timings or health information with people in your area, and let them message you on WhatsApp."
+    }
+  ],
+  "next_note": "My advice is to start with one, and only when someone at your clinic can answer calls and messages quickly. I can’t promise a number of patients from any of them.",
+  "next_link": "See my marketing services for clinics",
+  "faq_title": "Questions clinics ask",
+  "faqs": [
+    {
+      "question": "Is the ₹7,999 price final?",
+      "answer": "Yes, for everything listed on this page. It’s the launch price for the first three clinics. If you need more, I’ll give you a separate price before doing the work."
+    },
+    {
+      "question": "What if I change my mind?",
+      "answer": "If I haven’t started the work, I’ll return your first payment in full. Once the work has started, the first payment covers the work done. You never owe the second half for a website you haven’t approved."
+    },
+    {
+      "question": "Will this website bring more patients?",
+      "answer": "I can’t promise that. It gives patients correct information and an easy way to contact you. I charge a fixed fee, never per patient or per enquiry."
+    },
+    {
+      "question": "Is this for individual doctors too?",
+      "answer": "This package is for clinics and hospitals, in the name of the clinic or hospital. India’s medical advertising rules are stricter for individual doctors.",
+      "link_label": "Can doctors advertise in India?",
+      "link": "/blog/can-doctors-advertise-in-india/"
+    },
+    {
+      "question": "We already have a website. Can you add a rates page?",
+      "answer": "Often, yes. Send me the address and I’ll check it. If a rates page is all you need, I’ll quote for that instead of a new website."
+    },
+    {
+      "question": "Do you work with clinics in other cities?",
+      "answer": "Yes. I work online with clinics across India, by phone, WhatsApp and video call."
+    },
+    {
+      "question": "Do clinics in Maharashtra now need a website?",
+      "answer": "I can’t tell you that they do. In December 2026 both Houses passed a bill that asks clinics to display their rates in Marathi, Hindi and English, and to publish them on their website. It was not in force on 26 December 2026, and a clinic without a website may not have to build one. Please don’t buy a website only because of this bill. This is a plain summary, not legal advice.",
+      "link_label": "Read a summary of the bill",
+      "link": "https://www.doctorlawyer.in/watch/maharashtra-clinical-establishments-bill-passed-assembly-clinics-registration-rate-list"
+    }
+  ],
+  "closing_heading": "Start with a free 15-minute call",
+  "closing": "Send me your clinic’s name, city and website if you have one. I’ll check it on Google first, then tell you honestly if this package is right for you."
+}

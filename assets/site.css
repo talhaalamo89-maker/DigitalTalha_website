@@ -731,7 +731,7 @@ button { cursor: pointer; }
 .offer-seller img { flex: none; width: clamp(104px, 11vw, 132px); height: auto; aspect-ratio: 1; border-radius: 16px; object-fit: cover; object-position: 50% 22%; }
 .offer-seller strong, .offer-seller span { display: block; }
 .offer-seller strong { color: var(--ink); font-size: 1.12rem; line-height: 1.4; }
-.offer-seller span { font-size: .84rem; line-height: 1.5; }
+.offer-seller span { color: var(--ink); font-size: .92rem; line-height: 1.45; }
 .offer-card h2 { margin-top: 18px; font: 600 .95rem/1.45 var(--font); letter-spacing: 0; }
 .offer-card p { margin: 0; }
 .offer-card .offer-price { margin: 4px 0 6px; font: 700 clamp(2.5rem, 4.2vw, 3.3rem)/1.1 var(--display); letter-spacing: -.04em; }

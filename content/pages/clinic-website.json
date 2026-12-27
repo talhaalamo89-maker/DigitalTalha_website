@@ -106,8 +106,7 @@
     "Photography, logo design and written medical articles"
   ],
   "services_heading": "Ads and SEO are separate",
-  "services": "The ₹7,999 is only for making the website. If you want Google Ads, Meta Ads or SEO later, I’ll give you a separate price before any work starts.",
-  "services_link": "See my marketing services for clinics",
+  "services": "The ₹7,999 is only for making the website. You don’t have to buy anything else, and I’ll always give you a separate price before any other work starts.",
   "proof_label": "My past work",
   "proof_heading": "A website I built for a hospital client",
   "proof": "Glisan Akbari Super Speciality Hospital in Purnea is my client. It had no website before, so I planned and built one, connected it to Google and still look after it.",
@@ -142,6 +141,28 @@
       "description": "After your approval and the second half, I publish the website and show you how to ask for changes."
     }
   ],
+  "next_label": "After your website is live",
+  "next_heading": "What I can help with next",
+  "next_intro": "A website gives patients correct information. These services help more people find it. They’re optional and priced separately.",
+  "next_services": [
+    {
+      "heading": "SEO",
+      "when": "When you can wait a few months",
+      "description": "I improve your pages for what people search on Google, such as a treatment or a type of clinic in your area. It’s slow to build, but you don’t pay for each click."
+    },
+    {
+      "heading": "Google Ads",
+      "when": "When you want to be seen sooner",
+      "description": "Your clinic can appear when someone nearby searches for a service you offer. You pay Google directly for the clicks and pay me a fixed fee to run the ads."
+    },
+    {
+      "heading": "Facebook and Instagram ads",
+      "when": "When people don’t know your clinic yet",
+      "description": "Ads that share your services, timings or health information with people in your area, and let them message you on WhatsApp."
+    }
+  ],
+  "next_note": "My advice is to start with one, and only when someone at your clinic can answer calls and messages quickly. I can’t promise a number of patients from any of them.",
+  "next_link": "See my marketing services for clinics",
   "faq_title": "Questions clinics ask",
   "faqs": [
     {

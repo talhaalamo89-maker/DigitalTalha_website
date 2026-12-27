@@ -288,7 +288,6 @@ content:
           - {name: extra, label: 'Costs extra · list', type: string, required: true, list: true}
           - {name: services_heading, label: 'Ads and SEO · heading', type: string, required: true}
           - {name: services, label: 'Ads and SEO · text', type: text, required: true}
-          - {name: services_link, label: 'Ads and SEO · link text', type: string, required: true}
           - {name: proof_label, label: 'Hospital example · label', type: string, required: true}
           - {name: proof_heading, label: 'Hospital example · heading', type: string, required: true}
           - {name: proof, label: 'Hospital example · text', type: text, required: true}
@@ -311,6 +310,20 @@ content:
               - {name: heading, label: Heading, type: string, required: true}
               - {name: description, label: Description, type: text, required: true}
             list: true
+          - {name: next_label, label: 'Next services · section label', type: string, required: true}
+          - {name: next_heading, label: 'Next services · heading', type: string, required: true}
+          - {name: next_intro, label: 'Next services · introduction', type: text, required: true}
+          - name: next_services
+            label: 'Next services · cards'
+            type: object
+            required: true
+            list: true
+            fields:
+              - {name: heading, label: Service, type: string, required: true}
+              - {name: when, label: 'When it makes sense', type: string, required: true}
+              - {name: description, label: Description, type: text, required: true}
+          - {name: next_note, label: 'Next services · advice', type: text, required: true}
+          - {name: next_link, label: 'Next services · link text', type: string, required: true}
           - {name: faq_title, label: 'Questions heading', type: string, required: true}
           - name: faqs
             label: 'Questions'

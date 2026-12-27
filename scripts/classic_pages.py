@@ -328,7 +328,7 @@ def install(site):
             f'<div class="button-row">{button(c("cta"), "/contact/", "btn-primary")}</div></div>'
             f'<div class="offer-extras"><div><h3>{t("care_heading")}</h3><p>{t("care")}</p></div>'
             f'<div><h3>{t("extra_heading")}</h3>{checks("extra")}</div>'
-            f'<div><h3>{t("services_heading")}</h3><p>{t("services")}</p>{link(c("services_link"), "/digital-marketing-for-clinics-hospitals/")}</div></div></div></section>'
+            f'<div><h3>{t("services_heading")}</h3><p>{t("services")}</p></div></div></div></section>'
         )
         stats = ''.join(f'<li><strong>{e(row["value"])}</strong><span>{e(row["label"])}</span></li>' for row in c('proof_stats'))
         proof = (
@@ -336,13 +336,22 @@ def install(site):
             f'<p>{t("proof")}</p><div class="hero-proof"><ul>{stats}</ul><p>{t("proof_date")}</p></div>{link(c("proof_link"), site["HOSPITAL_PROJECT"]["route"])}</div>'
             f'<figure class="clinics-shot past-work-shot">{site["hospital_screenshot"]("desktop")}<figcaption>{t("proof_caption")}</figcaption></figure></div></section>'
         )
+        services = ''.join(
+            f'<article><h3>{e(row["heading"])}</h3><p><strong>{e(row["when"])}</strong></p><p>{e(row["description"])}</p></article>'
+            for row in c('next_services')
+        )
+        next_services = (
+            f'<section class="section wrap" id="next-services"><div class="section-heading"><div>{eyebrow(c("next_label"))}<h2>{t("next_heading")}</h2></div></div>'
+            f'<p class="section-intro">{t("next_intro")}</p><div class="scope-grid">{services}</div>'
+            f'<p class="scope-note">{t("next_note")}</p><div class="button-row">{link(c("next_link"), "/digital-marketing-for-clinics-hospitals/")}</div></section>'
+        )
         closing = (
             f'<section class="section wrap"><div class="case-cta"><div><h2>{t("closing_heading")}</h2><p>{t("closing")}</p></div>'
             f'<div class="case-cta-actions">{button(c("cta"), "/contact/", "btn-primary")}</div></div></section>'
         )
         questions = [(row['question'], row['answer'], *([(row['link_label'], row['link'])] if row.get('link') else []))
                      for row in c('faqs')]
-        return (hero + call + scope + example + price + proof + journey(c('steps'))
+        return (hero + call + scope + example + price + proof + journey(c('steps')) + next_services
                 + faq(questions, c('faq_title')) + closing)
 
     def about():

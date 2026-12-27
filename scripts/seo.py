@@ -18,6 +18,8 @@ PORTRAIT_SIZES = {
     '/about/': '248px',
 }
 SERVICE_IMAGES = {service['route']: asset_path(service['image']) for service in load_services().values()}
+# This page opens with the hospital screenshot, while its social card shows Talha.
+SERVICE_IMAGES['/digital-marketing-for-clinics-hospitals/'] = asset_path(PROJECT['desktop']['file'])
 POPPINS = 'https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display='
 
 

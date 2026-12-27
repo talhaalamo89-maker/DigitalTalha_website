@@ -738,6 +738,8 @@ button { cursor: pointer; }
 .offer-card .offer-note { color: var(--ink); font-size: .9rem; font-weight: 600; }
 .offer-card .check-list { margin-top: 12px; }
 .past-work-shot { max-width: 460px; }
+.case-detail .hero-proof { margin-top: 20px; padding-top: 16px; }
+.case-detail .hero-proof p { margin: 0; font-size: .8rem; }
 .sample-page { min-width: 0; }
 .sample-page figcaption { margin-top: 10px; color: var(--muted); font-size: .8rem; }
 .sample-frame { overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); box-shadow: var(--shadow); }

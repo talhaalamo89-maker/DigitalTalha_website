@@ -240,9 +240,15 @@ content:
           - {name: intro, label: 'Introduction', type: text, required: true}
           - {name: cta, label: 'Button text', type: string, required: true}
           - {name: details_link, label: 'Link to what is included', type: string, required: true}
+          - {name: hero_proof_link, label: 'Link to your past work', type: string, required: true}
           - {name: seller_role, label: 'Offer card · your title', type: string, required: true}
           - {name: package_label, label: 'Offer card · heading', type: string, required: true}
           - {name: package_points, label: 'Offer card · list', type: string, required: true, list: true}
+          - {name: call_label, label: 'Free check · section label', type: string, required: true}
+          - {name: call_heading, label: 'Free check · heading', type: string, required: true}
+          - {name: call_text, label: 'Free check · text', type: text, required: true}
+          - {name: call_points, label: 'Free check · list', type: string, required: true, list: true}
+          - {name: call_note, label: 'Free check · note', type: text, required: true}
           - {name: example_section_label, label: 'Sample page · section label', type: string, required: true}
           - {name: example_section_heading, label: 'Sample page · section heading', type: string, required: true}
           - {name: example_section_text, label: 'Sample page · section text', type: text, required: true}
@@ -265,6 +271,7 @@ content:
           - {name: price, label: 'Price', type: string, required: true}
           - {name: price_unit, label: 'Price · one time or monthly', type: string, required: true}
           - {name: price_note, label: 'Price note', type: string, required: true}
+          - {name: price_reason, label: 'Price · when the launch price ends', type: string, required: true}
           - {name: price_points, label: 'Payment and delivery · list', type: string, required: true, list: true}
           - {name: included_heading, label: 'Included heading', type: string, required: true}
           - name: included
@@ -285,6 +292,15 @@ content:
           - {name: proof_label, label: 'Hospital example · label', type: string, required: true}
           - {name: proof_heading, label: 'Hospital example · heading', type: string, required: true}
           - {name: proof, label: 'Hospital example · text', type: text, required: true}
+          - name: proof_stats
+            label: 'Hospital example · numbers'
+            type: object
+            required: true
+            list: true
+            fields:
+              - {name: value, label: Number, type: string, required: true}
+              - {name: label, label: Meaning, type: string, required: true}
+          - {name: proof_date, label: 'Hospital example · date checked', type: string, required: true}
           - {name: proof_link, label: 'Hospital example · link text', type: string, required: true}
           - {name: proof_caption, label: 'Hospital example · picture caption', type: string, required: true}
           - name: steps

@@ -308,8 +308,13 @@ def install(site):
         hero = (
             f'<section class="page-hero"><div class="wrap">{site["seo_breadcrumb"](route, site["SEO"])}'
             f'<div class="service-hero offer-hero"><div><h1>{t("heading")} <span class="accent">{t("heading_accent")}</span></h1>'
-            f'<p>{t("intro")}</p><div class="button-row">{link(c("details_link"), "#included")}{link(c("proof_link"), "#past-work")}</div></div>'
+            f'<p>{t("intro")}</p><div class="button-row">{link(c("details_link"), "#included")}{link(c("hero_proof_link"), "#past-work")}</div></div>'
             f'{package}</div></div></section>'
+        )
+        call = (
+            f'<section class="section wrap" id="free-check"><div class="scope-layout"><div>{eyebrow(c("call_label"))}<h2>{t("call_heading")}</h2>'
+            f'<p>{t("call_text")}</p></div><div>{checks("call_points")}<p class="scope-note">{t("call_note")}</p>'
+            f'<div class="button-row">{button(c("cta"), "/contact/", "btn-primary")}</div></div></div></section>'
         )
         included = ''.join(f'<article><h3>{e(row["heading"])}</h3><p>{e(row["description"])}</p></article>'
                            for row in c('included'))
@@ -319,15 +324,16 @@ def install(site):
         )
         price = (
             f'<section class="section soft" id="price"><div class="wrap scope-layout"><div>{eyebrow(c("price_label"))}'
-            f'<h2 class="offer-price">{t("price")} <span>{t("price_unit")}</span></h2><p>{t("price_note")}</p>{checks("price_points")}'
+            f'<h2 class="offer-price">{t("price")} <span>{t("price_unit")}</span></h2><p class="offer-note"><strong>{t("price_note")}.</strong> {t("price_reason")}</p>{checks("price_points")}'
             f'<div class="button-row">{button(c("cta"), "/contact/", "btn-primary")}</div></div>'
             f'<div class="offer-extras"><div><h3>{t("care_heading")}</h3><p>{t("care")}</p></div>'
             f'<div><h3>{t("extra_heading")}</h3>{checks("extra")}</div>'
             f'<div><h3>{t("services_heading")}</h3><p>{t("services")}</p>{link(c("services_link"), "/digital-marketing-for-clinics-hospitals/")}</div></div></div></section>'
         )
+        stats = ''.join(f'<li><strong>{e(row["value"])}</strong><span>{e(row["label"])}</span></li>' for row in c('proof_stats'))
         proof = (
             f'<section class="section wrap" id="past-work"><div class="case-detail"><div>{eyebrow(c("proof_label"))}<h2>{t("proof_heading")}</h2>'
-            f'<p>{t("proof")}</p>{link(c("proof_link"), site["HOSPITAL_PROJECT"]["route"])}</div>'
+            f'<p>{t("proof")}</p><div class="hero-proof"><ul>{stats}</ul><p>{t("proof_date")}</p></div>{link(c("proof_link"), site["HOSPITAL_PROJECT"]["route"])}</div>'
             f'<figure class="clinics-shot past-work-shot">{site["hospital_screenshot"]("desktop")}<figcaption>{t("proof_caption")}</figcaption></figure></div></section>'
         )
         closing = (
@@ -336,7 +342,7 @@ def install(site):
         )
         questions = [(row['question'], row['answer'], *([(row['link_label'], row['link'])] if row.get('link') else []))
                      for row in c('faqs')]
-        return (hero + scope + example + price + proof + journey(c('steps'))
+        return (hero + call + scope + example + price + proof + journey(c('steps'))
                 + faq(questions, c('faq_title')) + closing)
 
     def about():

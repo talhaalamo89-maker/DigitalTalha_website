@@ -2,8 +2,9 @@
   "heading": "I build websites for clinics,",
   "heading_accent": "at a fixed price.",
   "intro": "I’m Talha Alam, the digital marketer behind DigitalTalha. If you run a clinic, I’ll design, build and launch your website for ₹7,999. You send the details and approve it, and I do the rest.",
-  "cta": "Get a website for my clinic",
+  "cta": "Ask for a free 15-minute call",
   "details_link": "See what you get",
+  "hero_proof_link": "See my past work",
   "seller_role": "Digital marketer, DigitalTalha",
   "package_label": "Website package for clinic owners",
   "package_points": [
@@ -12,6 +13,15 @@
     "Domain and hosting for the first year",
     "Ready in about 10 days"
   ],
+  "call_label": "Before you pay anything",
+  "call_heading": "Get a free check of your clinic on Google",
+  "call_text": "Send me your clinic’s name and city. I’ll look it up the way a patient would, then go through what I found with you on a 15-minute call.",
+  "call_points": [
+    "What patients see when they search for your clinic’s name",
+    "Wrong or missing timings, phone number or address",
+    "Whether a new website would help you, or a smaller fix is enough"
+  ],
+  "call_note": "There’s no payment and no obligation. What I find is yours to use, even if you don’t hire me.",
   "price": "₹7,999",
   "price_unit": "one time",
   "included_heading": "What I’ll build for you",
@@ -76,12 +86,14 @@
   "example_updated": "Rates updated: 1 January 2027",
   "example_caption": "Made-up services and prices, shown in English, Hindi and Marathi.",
   "price_label": "What you pay",
-  "price_note": "Launch price for the first three clinics",
+  "price_note": "Launch price, only for the first three clinics",
+  "price_reason": "Once three clinics have taken it, I’ll remove this price from the page.",
   "price_points": [
     "Up to five pages and two rounds of changes before launch",
     "Domain (up to ₹1,500) and hosting included for the first year",
     "The domain is registered in your clinic’s name",
     "Half to start, half after you approve the website",
+    "Full refund if I haven’t started the work",
     "Ready in about 10 days once I have your details"
   ],
   "care_heading": "Optional updates for ₹999 a month",
@@ -99,12 +111,27 @@
   "proof_label": "My past work",
   "proof_heading": "A website I built for a hospital client",
   "proof": "Glisan Akbari Super Speciality Hospital in Purnea is my client. It had no website before, so I planned and built one, connected it to Google and still look after it.",
+  "proof_stats": [
+    {
+      "value": "46",
+      "label": "pages I built for the hospital"
+    },
+    {
+      "value": "53 of 54",
+      "label": "pages of the website listed on Google"
+    },
+    {
+      "value": "99/100",
+      "label": "mobile speed score for its homepage"
+    }
+  ],
+  "proof_date": "Checked on 18 December 2026. A clinic website is smaller, and I can’t promise the same numbers.",
   "proof_link": "See the hospital project",
   "proof_caption": "The hospital’s website, built by DigitalTalha.",
   "steps": [
     {
-      "heading": "Send your details",
-      "description": "Tell me about your clinic. I’ll confirm that this package fits and send a short list of what I need."
+      "heading": "Talk for 15 minutes",
+      "description": "I check your clinic on Google first, then we talk. If this package fits, I send a short list of what I need."
     },
     {
       "heading": "Approve the design",
@@ -150,6 +177,6 @@
       "link": "https://www.doctorlawyer.in/watch/maharashtra-clinical-establishments-bill-passed-assembly-clinics-registration-rate-list"
     }
   ],
-  "closing_heading": "Want me to build your clinic’s website?",
-  "closing": "Share your clinic’s name, city and current website if you have one. I’ll reply personally and tell you if this package is right for you."
+  "closing_heading": "Start with a free 15-minute call",
+  "closing": "Send me your clinic’s name, city and website if you have one. I’ll check it on Google first, then tell you honestly if this package is right for you."
 }

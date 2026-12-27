@@ -287,16 +287,29 @@ def install(site):
             for row in c('example_rates')
         )
         example = (
-            f'<figure class="rates-example"><div class="rates-sheet"><p class="label">{t("example_label")}</p>'
+            f'<section class="section wrap"><div class="case-detail"><div>{eyebrow(c("example_section_label"))}'
+            f'<h2>{t("example_section_heading")}</h2><p>{t("example_section_text")}</p></div>'
+            f'<figure class="sample-page"><div class="sample-frame"><p class="sample-bar">{t("example_bar")}</p>'
+            f'<div class="rates-sheet"><p class="label">{t("example_label")}</p>'
             f'<table><caption>{t("example_heading")}</caption><tbody>{rates}</tbody></table>'
-            f'<p class="rates-updated">{t("example_updated")}</p></div>'
-            f'<figcaption>{t("example_caption")}</figcaption></figure>'
+            f'<p class="rates-updated">{t("example_updated")}</p></div></div>'
+            f'<figcaption>{t("example_caption")}</figcaption></figure></div></section>'
+        )
+        # The seller's face, name and price come first, so the page never reads as a clinic's own website.
+        _, width, height, _ = asset_info(PORTRAIT_SRC)
+        responsive = f' srcset="{PORTRAIT_SRCSET}" sizes="(max-width: 420px) 104px, 132px"' if PORTRAIT_SRCSET else ''
+        package = (
+            '<aside class="offer-card"><div class="offer-seller">'
+            f'<img src="{PORTRAIT_SRC}"{responsive} width="{width}" height="{height}" alt="{attribute("profile", "alt")}" decoding="async">'
+            f'<p><strong>{copy_text("profile", "name")}</strong><span>{t("seller_role")}</span></p></div>'
+            f'<h2>{t("package_label")}</h2><p class="offer-price">{t("price")} <span>{t("price_unit")}</span></p><p class="offer-note">{t("price_note")}</p>'
+            f'{checks("package_points")}{button(c("cta"), "/contact/", "btn-primary")}</aside>'
         )
         hero = (
             f'<section class="page-hero"><div class="wrap">{site["seo_breadcrumb"](route, site["SEO"])}'
             f'<div class="service-hero offer-hero"><div><h1>{t("heading")} <span class="accent">{t("heading_accent")}</span></h1>'
-            f'<p>{t("intro")}</p><div class="button-row">{button(c("cta"), "/contact/", "btn-primary")}'
-            f'{link(c("details_link"), "#included")}</div></div>{example}</div></div></section>'
+            f'<p>{t("intro")}</p><div class="button-row">{link(c("details_link"), "#included")}{link(c("proof_link"), "#past-work")}</div></div>'
+            f'{package}</div></div></section>'
         )
         included = ''.join(f'<article><h3>{e(row["heading"])}</h3><p>{e(row["description"])}</p></article>'
                            for row in c('included'))
@@ -305,23 +318,17 @@ def install(site):
             f'<div class="scope-grid">{included}</div></div></section>'
         )
         price = (
-            f'<section class="section wrap" id="price"><div class="scope-layout"><div>{eyebrow(c("price_label"))}'
+            f'<section class="section soft" id="price"><div class="wrap scope-layout"><div>{eyebrow(c("price_label"))}'
             f'<h2 class="offer-price">{t("price")} <span>{t("price_unit")}</span></h2><p>{t("price_note")}</p>{checks("price_points")}'
             f'<div class="button-row">{button(c("cta"), "/contact/", "btn-primary")}</div></div>'
             f'<div class="offer-extras"><div><h3>{t("care_heading")}</h3><p>{t("care")}</p></div>'
-            f'<div><h3>{t("extra_heading")}</h3>{checks("extra")}</div></div></div></section>'
-        )
-        source = (f'<a class="text-link" href="{e(c("law_source"))}" target="_blank" rel="noopener noreferrer" '
-                  f'aria-label="{e(c("law_source_label"))} (opens in a new tab)">{t("law_source_label")} <span aria-hidden="true">↗</span></a>')
-        law = (
-            f'<section class="section wrap"><div class="narrative"><div>{eyebrow(c("law_label"))}<h2>{t("law_heading")}</h2></div>'
-            f'<div class="prose">{"".join(f"<p>{e(text)}</p>" for text in c("law"))}'
-            f'<p class="scope-note">{t("law_note")}</p>{source}</div></div></section>'
+            f'<div><h3>{t("extra_heading")}</h3>{checks("extra")}</div>'
+            f'<div><h3>{t("services_heading")}</h3><p>{t("services")}</p>{link(c("services_link"), "/digital-marketing-for-clinics-hospitals/")}</div></div></div></section>'
         )
         proof = (
-            f'<section class="section soft"><div class="wrap case-detail"><div>{eyebrow(c("proof_label"))}<h2>{t("proof_heading")}</h2>'
+            f'<section class="section wrap" id="past-work"><div class="case-detail"><div>{eyebrow(c("proof_label"))}<h2>{t("proof_heading")}</h2>'
             f'<p>{t("proof")}</p>{link(c("proof_link"), site["HOSPITAL_PROJECT"]["route"])}</div>'
-            f'<figure class="clinics-shot">{site["hospital_screenshot"]("desktop")}</figure></div></section>'
+            f'<figure class="clinics-shot past-work-shot">{site["hospital_screenshot"]("desktop")}<figcaption>{t("proof_caption")}</figcaption></figure></div></section>'
         )
         closing = (
             f'<section class="section wrap"><div class="case-cta"><div><h2>{t("closing_heading")}</h2><p>{t("closing")}</p></div>'
@@ -329,7 +336,7 @@ def install(site):
         )
         questions = [(row['question'], row['answer'], *([(row['link_label'], row['link'])] if row.get('link') else []))
                      for row in c('faqs')]
-        return (hero + scope + price + proof + law + journey(c('steps'))
+        return (hero + scope + example + price + proof + journey(c('steps'))
                 + faq(questions, c('faq_title')) + closing)
 
     def about():

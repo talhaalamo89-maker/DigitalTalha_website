@@ -240,6 +240,13 @@ content:
           - {name: intro, label: 'Introduction', type: text, required: true}
           - {name: cta, label: 'Button text', type: string, required: true}
           - {name: details_link, label: 'Link to what is included', type: string, required: true}
+          - {name: seller_role, label: 'Offer card · your title', type: string, required: true}
+          - {name: package_label, label: 'Offer card · heading', type: string, required: true}
+          - {name: package_points, label: 'Offer card · list', type: string, required: true, list: true}
+          - {name: example_section_label, label: 'Sample page · section label', type: string, required: true}
+          - {name: example_section_heading, label: 'Sample page · section heading', type: string, required: true}
+          - {name: example_section_text, label: 'Sample page · section text', type: text, required: true}
+          - {name: example_bar, label: 'Sample page · dark bar text', type: string, required: true}
           - {name: example_label, label: 'Example rates · label', type: string, required: true}
           - {name: example_heading, label: 'Example rates · heading', type: string, required: true}
           - {name: example_updated, label: 'Example rates · updated line', type: string, required: true}
@@ -272,16 +279,14 @@ content:
           - {name: care, label: 'Monthly updates · text', type: text, required: true}
           - {name: extra_heading, label: 'Costs extra · heading', type: string, required: true}
           - {name: extra, label: 'Costs extra · list', type: string, required: true, list: true}
-          - {name: law_label, label: 'Maharashtra bill · label', type: string, required: true}
-          - {name: law_heading, label: 'Maharashtra bill · heading', type: string, required: true}
-          - {name: law, label: 'Maharashtra bill · paragraphs', type: text, required: true, list: true}
-          - {name: law_note, label: 'Maharashtra bill · note', type: text, required: true}
-          - {name: law_source_label, label: 'Maharashtra bill · source link text', type: string, required: true}
-          - {name: law_source, label: 'Maharashtra bill · source address', type: string, required: true}
+          - {name: services_heading, label: 'Ads and SEO · heading', type: string, required: true}
+          - {name: services, label: 'Ads and SEO · text', type: text, required: true}
+          - {name: services_link, label: 'Ads and SEO · link text', type: string, required: true}
           - {name: proof_label, label: 'Hospital example · label', type: string, required: true}
           - {name: proof_heading, label: 'Hospital example · heading', type: string, required: true}
           - {name: proof, label: 'Hospital example · text', type: text, required: true}
           - {name: proof_link, label: 'Hospital example · link text', type: string, required: true}
+          - {name: proof_caption, label: 'Hospital example · picture caption', type: string, required: true}
           - name: steps
             label: 'Process steps'
             type: object
